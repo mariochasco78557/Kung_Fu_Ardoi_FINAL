@@ -158,7 +158,7 @@
   .hero-ink {
     left: auto;
     top: auto;
-    right: calc(clamp(56px, 10vw, 190px) + var(--hz) * 0.9);
+    right: calc(clamp(56px, 10vw, 190px) + var(--hz) * 0.72);
     bottom: 5vh;
     height: min(80vh, 760px);
     opacity: 0.13;
