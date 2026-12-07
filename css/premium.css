@@ -458,3 +458,62 @@ p { text-wrap: pretty; }
 @media (max-width: 640px) {
   .actividades-grid p { font-size: 1rem !important; } /* el HTML trae estilo en línea a 0.85rem */
 }
+
+/* ================================================================
+   AJUSTES MÓVILES (verificación 2)
+   ================================================================ */
+
+/* Anclas: la sección queda por debajo de la cabecera fija (alto compacto ~64px + 16px) */
+section[id], footer[id] { scroll-margin-top: 96px; }
+@media (max-width: 900px) { section[id], footer[id] { scroll-margin-top: 92px; } }
+
+/* Carruseles: desvanecido derecho mientras haya más contenido; se oculta al llegar al final */
+.tabs-list, .animales, .formas-track { scroll-padding-inline: 20px; }
+.tabs-list { scroll-snap-type: x proximity; padding-right: 32px; }
+.tab { scroll-snap-align: center; }
+.tabs-list.has-more, .animales.has-more, .formas-track.has-more {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+}
+.tabs-list.has-more.has-less, .animales.has-more.has-less, .formas-track.has-more.has-less {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 44px), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 44px), transparent);
+}
+@media (min-width: 900px) {
+  .formas-track.has-more, .formas-track.has-more.has-less { -webkit-mask-image: none; mask-image: none; }
+}
+@media (min-width: 1000px) {
+  .animales.has-more, .animales.has-more.has-less { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Galería: paginación */
+.galeria-item.is-paged-out, .galeria-section.is-paged-out { display: none !important; }
+.galeria-more-wrap { display: flex; justify-content: center; margin-top: 36px; }
+.galeria-more-wrap[hidden] { display: none; }
+.galeria-more { min-height: 48px; min-width: 220px; justify-content: center; }
+
+/* Menú móvil: opaco, por encima del contenido, enlaces de 44px mínimo */
+@media (max-width: 900px) {
+  .nav-mobile {
+    background: rgba(8, 8, 8, 0.99);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+  }
+  .nav-mobile a { display: flex; align-items: center; min-height: 44px; }
+  .nav-mobile .nav-mobile-group a { min-height: 46px; }
+  .nav-mobile .nav-mobile-cta { min-height: 52px; }
+}
+
+/* Tamaños mínimos de texto en móvil: etiquetas en mayúsculas 12px, resto secundario 13px */
+@media (max-width: 900px) {
+  .section-label, .nav-logo-text .club-sub, .hero-eyebrow-text, .hero-divider-text,
+  .hero-scroll-text, .hero-stat-label, .pillar-number, .shifu-portrait-title, .shifu-badge-text,
+  .disciplina-number, .disciplina-sub, .tag, .camp-title-badge, .medal-label, .horario-day,
+  .horario-time, .horario-tags span, .filter-btn, .galeria-section-kicker,
+  .galeria-placeholder span, .galeria-item-label, .galeria-lightbox-count, .doc-meta,
+  .tarifa-featured-badge, .tarifa-level, .contacto-detail-label, .form-group label,
+  .nav-mobile-title, .footer-legal a, .nav-cta, .nav-links a { font-size: 0.75rem; }
+  .btn, .marquee-track span, .camp-highlight-text, .equipo-cat-desc, .fil-pillar-name,
+  .fil-pillar-desc, .seguridad-check, .tarifa-note, .footer-copy, .footer-colabs,
+  .linaje-dates, .nav-logo-text .club-name, .tarifa-includes li::before { font-size: 0.8125rem; }
+}

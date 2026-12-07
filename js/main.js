@@ -175,7 +175,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const target = document.getElementById(href.slice(1));
     if (!target) return;
     e.preventDefault();
-    const offset = 72;
+    const smt = parseFloat(getComputedStyle(target).scrollMarginTop);
+    const offset = Number.isFinite(smt) && smt > 0 ? smt : 88;
     if (window.__lenis) {
       window.__lenis.scrollTo(target, { offset: -offset });
     } else {

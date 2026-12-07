@@ -24,7 +24,8 @@
       if (panel) panel.hidden = !on;
     });
     if (focus) tab.focus();
-    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: rm ? 'auto' : 'smooth' });
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   }
   tabs.forEach((tab, i) => {
@@ -37,6 +38,22 @@
       if (e.key === 'End') next = tabs[tabs.length - 1];
       if (next) { e.preventDefault(); selectTab(next, true); }
     });
+  });
+
+  /* ── 1b. Carruseles horizontales: desvanecido en el borde derecho mientras haya más ── */
+  const scrollers = Array.from(document.querySelectorAll('.tabs-list, .formas-track, .animales'));
+  scrollers.forEach(el => {
+    const update = () => {
+      const more = el.scrollWidth > el.clientWidth + 2 && el.scrollLeft + el.clientWidth < el.scrollWidth - 8;
+      const less = el.scrollLeft > 8;
+      el.classList.toggle('has-more', more);
+      el.classList.toggle('has-less', less);
+    };
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(el);
+    update();
   });
 
   /* ── 2. GLOSARIO: en móvil se muestran 8 y se despliega el resto ── */

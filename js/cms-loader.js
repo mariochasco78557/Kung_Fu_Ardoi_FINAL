@@ -236,8 +236,67 @@ function buildGaleriaFilters(sections) {
         const visible = selected === 'todo' || section.dataset.section === selected;
         section.hidden = !visible;
       });
+      resetGaleriaPaging();
     });
   });
+}
+
+/* Paginación: 12 fotos visibles, "Ver más fotos" añade 12. El lightbox sigue
+   navegando por TODAS las fotos del filtro activo (no depende de la paginación). */
+const GALERIA_PAGE = 12;
+let galeriaShown = GALERIA_PAGE;
+
+function applyGaleriaPaging() {
+  const grid = document.getElementById('galeria-grid');
+  if (!grid) return;
+  let count = 0;
+  let total = 0;
+  grid.querySelectorAll('.galeria-section').forEach(section => {
+    let shownInSection = 0;
+    const isHiddenSection = section.hidden;
+    section.querySelectorAll('.galeria-item').forEach(item => {
+      if (isHiddenSection) return;
+      total++;
+      count++;
+      const show = count <= galeriaShown;
+      item.classList.toggle('is-paged-out', !show);
+      if (show) shownInSection++;
+    });
+    section.classList.toggle('is-paged-out', !isHiddenSection && shownInSection === 0);
+  });
+  const wrap = document.getElementById('galeria-more-wrap');
+  const btn = document.getElementById('galeria-more');
+  if (wrap && btn) {
+    const remaining = Math.max(0, total - galeriaShown);
+    wrap.hidden = remaining === 0;
+    btn.textContent = `Ver más fotos (${remaining})`;
+  }
+}
+
+function resetGaleriaPaging() {
+  galeriaShown = GALERIA_PAGE;
+  applyGaleriaPaging();
+}
+
+function initGaleriaPaging(grid) {
+  let wrap = document.getElementById('galeria-more-wrap');
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.id = 'galeria-more-wrap';
+    wrap.className = 'galeria-more-wrap';
+    wrap.innerHTML = '<button type="button" id="galeria-more" class="btn btn-outline galeria-more">Ver más fotos</button>';
+    grid.insertAdjacentElement('afterend', wrap);
+    wrap.querySelector('button').addEventListener('click', () => {
+      const firstNew = galeriaShown;
+      galeriaShown += GALERIA_PAGE;
+      applyGaleriaPaging();
+      const items = Array.from(grid.querySelectorAll('.galeria-item:not(.is-paged-out)'));
+      const target = items[firstNew];
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+  galeriaShown = GALERIA_PAGE;
+  applyGaleriaPaging();
 }
 
 async function loadGaleria() {
@@ -279,6 +338,7 @@ async function loadGaleria() {
     });
   });
   initGaleriaLightbox(grid);
+  initGaleriaPaging(grid);
 }
 
 function applyGaleriaFilter(filter) {
