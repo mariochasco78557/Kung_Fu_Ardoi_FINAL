@@ -51,6 +51,9 @@
   const names = items.map((item, i) => {
     const han = item.querySelector('.linaje-han');
     const row = item.querySelector('.lj-name-row');
+    const sealFace = item.querySelector('.lj-seal > span');
+    const chars = han ? Array.from(han.textContent.trim()) : [];
+    if (sealFace && chars.length) sealFace.textContent = chars[0]; // sello = apellido
     return {
       item, han, row, i,
       node: item.querySelector('.lj-node'),
@@ -107,8 +110,9 @@
     line.appendChild(ringFront);
   }
 
-  const BRIDGE_ARM = 'M2.6 37.4 C10 30.5 19.5 22.2 27.4 15.7 C29.5 12.5 33 8.5 36 8.8 C38.6 9.1 38.4 12 36.6 13.6 C34.8 15.3 32.5 17.5 30.6 19.3 C24 25.4 14.2 35.6 7.4 42.6';
-  const BRIDGE_DETAIL = 'M27.4 15.7 C28.7 16.8 29.7 18 30.6 19.3 M31.4 18.4 C33.6 18.7 35.3 17.6 35.9 16.1';
+  // Antebrazo que sube desde abajo a la izquierda; la muñeca toca la del compañero en el centro (kiu sau)
+  const BRIDGE_ARM = 'M2.7 41.1 C9 33.6 17 25.6 23 20.3 C24.5 17 27 11 29.5 7.5 C30.6 5.9 32.6 6.2 33 7.8 C33.6 10.5 32 14.5 31 17.5 C33.5 17 35.5 18 34.6 19.8 C33.5 21.5 30 22.4 27 23.7 C21 30.5 14 39 9.3 46.9';
+  const BRIDGE_DETAIL = 'M23 20.3 C24.4 21.3 25.7 22.4 27 23.7 M29.6 10.6 C29.3 12.6 28.6 14.6 27.8 16.3';
   function bridgeArm(cls, mirror) {
     return `<g class="${cls}"${mirror ? ' transform="matrix(-1 0 0 1 48 0)"' : ''}>` +
       `<path class="lj-br-fill" d="${BRIDGE_ARM} Z"/>` +
@@ -174,7 +178,7 @@
       geo.mids.push(ym);
       const S = desk ? 50 : 42, xm = centerX(seg, 0.5, wx, amp);
       bridges += `<g class="lj-bridge" transform="translate(${f1(xm - S / 2)} ${f1(ym - S / 2)}) scale(${f1(S / 48 * 100) / 100})">` +
-        `<circle class="lj-br-halo" cx="24" cy="24" r="17"/>` +
+        `<circle class="lj-br-halo" cx="24" cy="26" r="15"/>` +
         bridgeArm('lj-br-b', true) + bridgeArm('lj-br-a', false) + '</g>';
     }
     const gx = wx;
@@ -280,12 +284,12 @@
             const units = chars.reduce((s, c) => s + strokeUnits(charData[c]), 0);
             const budget = Math.max(700, 1500 - strokes * 8 - (chars.length - 1) * 60);
             const speed = clamp(units / (3 * budget), 2, 14);
-            n.writers = chars.map((c, k) => new HW(n.boxes.children[k], c, {
+            n.writers = chars.map((c, k) => HW.create(n.boxes.children[k], c, {
               width: size, height: size, padding: 1,
               showOutline: false, showCharacter: false,
               strokeColor: '#d9b961', radicalColor: null,
               strokeAnimationSpeed: speed, delayBetweenStrokes: 8, strokeFadeDuration: 0,
-              charDataLoader: (ch, onLoad) => onLoad(charData[ch]),
+              charDataLoader: (ch, onLoad) => { setTimeout(() => onLoad(charData[ch]), 0); },
               renderer: 'svg'
             }));
             n.size = size;
@@ -398,29 +402,32 @@
 
   gsap.registerPlugin(ScrollTrigger);
   geo.drawn = [];
-  const metrics = { vh: window.innerHeight, H: 0, revealTop: 0, lineTop: 0 };
-  let lastV = 0, st = null;
+  const metrics = { lineOff: 0 };
 
   function measure() {
-    const sy = window.scrollY || window.pageYOffset;
-    metrics.vh = window.innerHeight;
-    metrics.H = reveal.offsetHeight;
-    metrics.revealTop = scroll.getBoundingClientRect().top + sy + reveal.offsetTop;
-    metrics.lineTop = line.getBoundingClientRect().top + sy;
+    // Posición de la línea respecto al contenedor (sin transform): no depende del scroll
+    metrics.lineOff = line.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
   }
 
-  function render(v) {
-    lastV = v;
-    if (!st) return;
-    const top = st.start + v * (st.end - st.start);
-    const { vh, H } = metrics;
-    const E = clamp(top + vh * 0.9 - metrics.revealTop, 14, H);
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; render(); });
+  }
+
+  function render() {
+    // Geometría en vivo: el contenido de arriba (CMS, imágenes) puede cambiar de alto
+    const vh = window.innerHeight;
+    const top = scroll.getBoundingClientRect().top;
+    const H = reveal.offsetHeight;
+    const E = clamp(vh * 0.9 - (top + reveal.offsetTop), 14, H);
     const d = H - E;
     reveal.style.transform = `translate3d(0, ${-d}px, 0)`;
     sheet.style.transform = `translate3d(0, ${d}px, 0)`;
     rollerBottom.style.transform = `translate3d(0, ${-d}px, 0)`;
 
-    const lineY = top + vh * 0.6 - metrics.lineTop;
+    const lineY = vh * 0.6 - (top + metrics.lineOff);
     const ry = clamp(lineY, geo.y0, geo.yN);
     const rx = ringXAt(ry);
     const tf = `translate3d(${rx}px, ${ry}px, 0)`;
@@ -428,7 +435,7 @@
     ringFront.style.transform = tf;
     if (geo.maskPath) geo.maskPath.style.strokeDashoffset = geo.len - (ry - geo.y0);
 
-    names.forEach((n, i) => {
+  names.forEach((n, i) => {
       const lit = lineY >= geo.ys[i] - 0.5;
       if (lit !== n.lit) {
         n.lit = lit;
@@ -449,22 +456,16 @@
     });
   }
 
-  const proxy = { v: 0 };
-  const tween = gsap.to(proxy, {
-    v: 1, ease: 'none',
-    onUpdate: () => render(proxy.v),
-    scrollTrigger: {
-      trigger: scroll,
-      start: 'top bottom',
-      end: 'bottom top',
-      scrub: finePointer ? 0.6 : 0.3,
-      invalidateOnRefresh: true
-    }
+  ScrollTrigger.create({
+    trigger: scroll,
+    start: 'top bottom',
+    end: 'bottom top',
+    onUpdate: schedule,
+    onRefresh: () => { measure(); build(); schedule(); }
   });
-  st = tween.scrollTrigger;
-
-  ScrollTrigger.addEventListener('refresh', () => { measure(); build(); render(lastV); });
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
   measure();
   build();
-  render(st ? st.progress : 0);
+  render();
 })();
