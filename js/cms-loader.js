@@ -112,6 +112,7 @@ function ensureGaleriaLightbox() {
   lightbox.setAttribute('role', 'dialog');
   lightbox.setAttribute('aria-modal', 'true');
   lightbox.setAttribute('aria-label', 'Foto ampliada de la galería');
+  lightbox.setAttribute('data-lenis-prevent', '');
   lightbox.innerHTML = `
     <button class="galeria-lightbox-close" type="button" aria-label="Cerrar galería">
       <i class="fas fa-times" aria-hidden="true"></i>
@@ -176,6 +177,7 @@ function openGaleriaLightbox(index) {
   const lightbox = ensureGaleriaLightbox();
   lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
+  if (window.__lenis) window.__lenis.stop();
   lightbox.querySelector('.galeria-lightbox-close').focus();
 }
 
@@ -184,6 +186,7 @@ function closeGaleriaLightbox() {
   if (!lightbox) return;
   lightbox.classList.remove('open');
   document.body.style.overflow = '';
+  if (window.__lenis) window.__lenis.start();
 }
 
 function moveGaleriaLightbox(direction) {

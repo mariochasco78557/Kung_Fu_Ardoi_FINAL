@@ -4,51 +4,22 @@
 
 'use strict';
 
-/* ── LOADER ── */
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const loader = document.getElementById('page-loader');
+/* ── LOADER: como mucho ~1.5 s, se puede saltar con clic, toque o tecla ── */
+(function initLoader() {
+  const loader = document.getElementById('page-loader');
+  let done = false;
+  function hideLoader() {
+    if (done) return;
+    done = true;
     if (loader) loader.classList.add('hidden');
-  }, 450);
-});
-
-/* ── CURSOR PERSONALIZADO ── */
-const cursor = document.querySelector('.cursor');
-const cursorRing = document.querySelector('.cursor-ring');
-
-if (cursor && cursorRing) {
-  let mouseX = 0, mouseY = 0;
-  let ringX = 0, ringY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursor.style.left = mouseX - 4 + 'px';
-    cursor.style.top  = mouseY - 4 + 'px';
-  });
-
-  function animateCursor() {
-    ringX += (mouseX - ringX - 16) * 0.12;
-    ringY += (mouseY - ringY - 16) * 0.12;
-    cursorRing.style.left = ringX + 'px';
-    cursorRing.style.top  = ringY + 'px';
-    requestAnimationFrame(animateCursor);
+    window.__ardoiLoaded = true;
+    document.dispatchEvent(new CustomEvent('ardoi:loaded'));
   }
-  animateCursor();
-
-  document.querySelectorAll('a, button, .pillar-card, .galeria-item, .disciplina-card').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursorRing.style.width  = '56px';
-      cursorRing.style.height = '56px';
-      cursorRing.style.borderColor = 'rgba(201,168,76,0.8)';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursorRing.style.width  = '32px';
-      cursorRing.style.height = '32px';
-      cursorRing.style.borderColor = 'rgba(201,168,76,0.5)';
-    });
-  });
-}
+  window.addEventListener('load', () => setTimeout(hideLoader, 250));
+  setTimeout(hideLoader, Math.max(0, 1500 - performance.now()));
+  if (loader) loader.addEventListener('pointerdown', hideLoader);
+  document.addEventListener('keydown', hideLoader, { once: true });
+})();
 
 /* ── NAVBAR ── */
 const navbar = document.getElementById('navbar');
@@ -64,6 +35,7 @@ function setMobileNav(open) {
   hamburger.setAttribute('aria-expanded', String(open));
   hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   document.body.style.overflow = open ? 'hidden' : '';
+  if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
 }
 
 window.addEventListener('scroll', () => {
@@ -195,30 +167,21 @@ if (contactForm) {
   });
 }
 
-/* ── PARALLAX SUAVE EN HERO ── */
-const heroContent = document.querySelector('.hero-content');
-const heroKanji = document.querySelector('.hero-kanji');
-
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  if (heroContent && scrollY < window.innerHeight) {
-    heroContent.style.transform = `translateY(${scrollY * 0.25}px)`;
-    heroContent.style.opacity = 1 - scrollY / (window.innerHeight * 0.8);
-  }
-  if (heroKanji && scrollY < window.innerHeight) {
-    heroKanji.style.transform = `translateY(calc(-50% + ${scrollY * 0.15}px))`;
-  }
-});
-
 /* ── SMOOTH SCROLL PARA ANCLAS ── */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
+    const href = anchor.getAttribute('href');
+    if (!href || href.length < 2) return; // enlaces "#" vacíos: no hacer nada especial
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
     e.preventDefault();
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      const offset = 80;
+    const offset = 72;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(target, { offset: -offset });
+    } else {
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     }
   });
 });
