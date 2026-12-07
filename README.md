@@ -32,7 +32,7 @@ Pagina web Hung gar/
 | 4 | **Nuestro Shifu** | `#shifu` | Juan Cruz Izura — perfil y logros |
 | 5 | **Disciplinas** | `#disciplinas` | Wushu, Taolu, Sanda, Preparación Física |
 | 5b | **Linaje** | `#linaje` | Historia y línea Wong Fei Hung → Gam Bok Yin (línea dorada con scroll) |
-| 5c | **Las formas** | `#formas` | Momento principal: tres formas de mano vacía (escenario fijado en escritorio, tarjetas deslizables en móvil) |
+| 5c | **Las formas** | `#formas` | Momento principal: los cuatro pilares de mano vacía (escenario fijado en escritorio, tarjetas deslizables en móvil) |
 | 5d | **Conceptos** | `#conceptos` | Pestañas: cinco animales, cinco elementos (rueda SVG), doce puentes |
 | 5e | **Glosario** | `#glosario` | 18 términos confirmados (caracteres, jyutping, español) |
 | 6 | **Campeonatos** | `#campeonatos` | VII Torneo Wushu Ardoi — medallas animadas |
