@@ -2,7 +2,7 @@
    KUNG FU ARDOI · CAPA PREMIUM (2026-12)
    - Funciona sin librerías (pestañas, glosario, tarjetas de formas).
    - Con GSAP + ScrollTrigger + SplitText (CDN): entrada del hero,
-     línea del linaje y escenario fijado de las formas (solo escritorio).
+     escenario fijado de las formas (solo escritorio).
    - Lenis solo con ratón/trackpad y sin prefers-reduced-motion.
    ================================================================ */
 (function () {
@@ -157,21 +157,7 @@
     gsap.to('.hero-kanji', { yPercent: -14, ease: 'none', scrollTrigger: { ...st } });
   });
 
-  /* 5c. Linaje: la línea dorada se dibuja con el scroll (escritorio) */
-  mm.add('(min-width: 1000px) and (prefers-reduced-motion: no-preference)', () => {
-    root.classList.add('linaje-scrub');
-    gsap.fromTo('.linaje-progress', { scaleY: 0 }, {
-      scaleY: 1, ease: 'none',
-      scrollTrigger: { trigger: '.linaje-list', start: 'top 65%', end: 'bottom 65%', scrub: 0.4 }
-    });
-    const items = gsap.utils.toArray('.linaje-item');
-    items.forEach(item => ScrollTrigger.create({
-      trigger: item, start: 'top 66%',
-      onEnter: () => item.classList.add('is-lit'),
-      onLeaveBack: () => item.classList.remove('is-lit')
-    }));
-    return () => { root.classList.remove('linaje-scrub'); items.forEach(i => i.classList.remove('is-lit')); };
-  });
+  /* 5c. Linaje: ahora vive en js/linaje.js (pergamino, hilo de hierro y nombres trazados). */
 
   /* 5d. LAS FORMAS: el momento principal. Escenario fijado solo en escritorio. */
   mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {

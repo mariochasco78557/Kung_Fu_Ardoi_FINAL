@@ -1,0 +1,281 @@
+/* ================================================================
+   LINAJE · PERGAMINO DINÁMICO (2026-12)
+   Pergamino colgante que se desenrolla, hilo de hierro (Tit Sin) con
+   aro que viaja, trazos tigre / grulla, manos puente y nombres escritos
+   trazo a trazo con sello rojo. Mobile first. Sin JS: todo visible.
+   En movimiento solo transform, opacity y stroke-dashoffset.
+   ================================================================ */
+
+#linaje {
+  --lj-inset: 10px;      /* hueco lateral entre rodillo y hoja */
+  --lj-wx: 20px;         /* x del hilo dentro de .lj-line */
+  --lj-pad: 46px;        /* sangría de las tarjetas */
+  --lj-han: 40px;        /* tamaño de cada carácter */
+  --lj-seal: 34px;
+  --lj-node: 30px;
+  --lj-paper: #19140b;
+  --lj-ink: #d9b961;
+  --lj-seal-red: #a8221d;
+  overflow-x: clip;
+}
+
+.lj-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* El bloque del linaje ya no usa la línea antigua de premium.css */
+#linaje .linaje-timeline { padding-left: 0; }
+.lj-scroll { position: relative; margin-inline: -10px; padding-top: 34px; }
+
+/* ── Rodillos ── */
+.lj-roller { position: relative; z-index: 3; pointer-events: none; }
+.lj-roller--top {
+  height: 12px;
+  margin-inline: calc(var(--lj-inset) - 5px);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #74502b 0%, #3d2513 48%, #1a0e06 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(224, 192, 107, 0.35);
+}
+.lj-roller--top::before, .lj-roller--top::after {
+  content: ""; position: absolute; top: -1px; bottom: -1px; width: 9px; border-radius: 2px;
+  background: linear-gradient(90deg, #6e5420, #ecd284 40%, #a8843a 70%, #5a4316);
+}
+.lj-roller--top::before { left: -2px; }
+.lj-roller--top::after { right: -2px; }
+.lj-cord {
+  position: absolute; left: 16%; width: 68%; bottom: 100%; height: 28px; overflow: visible;
+}
+.lj-cord path { fill: none; stroke: #b0302a; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.lj-hook {
+  position: absolute; left: 50%; top: -38px; width: 11px; height: 11px; margin-left: -5.5px;
+  border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 6px rgba(201, 168, 76, 0.35);
+}
+
+.lj-roller--bottom { height: 20px; margin-top: -10px; }
+.lj-roller--bottom::before {
+  content: ""; position: absolute; inset: 0 calc(var(--lj-inset) - 2px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #8a5d34 0%, #55341a 28%, #2a180b 66%, #110903 100%);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 222, 160, 0.28);
+}
+.lj-roller--bottom::after {
+  /* sombra del rodillo sobre el papel */
+  content: ""; position: absolute; left: var(--lj-inset); right: var(--lj-inset); bottom: 100%; height: 30px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+}
+.lj-knob {
+  position: absolute; top: -5px; width: calc(var(--lj-inset) + 2px); height: 30px; border-radius: 5px;
+  background: linear-gradient(90deg, #5a4316 0%, #c9a84c 22%, #f2dc95 42%, #b48e3e 68%, #4e3a12 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+.lj-knob::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px;
+  background: rgba(40, 26, 8, 0.55);
+}
+.lj-knob--l { left: 0; }
+.lj-knob--r { right: 0; }
+
+/* ── Hoja: montaje de brocado + papel envejecido oscuro ── */
+.lj-reveal { position: relative; margin-inline: var(--lj-inset); overflow: hidden; pointer-events: none; }
+.lj-sheet {
+  pointer-events: auto;
+  padding: 20px 6px 22px;
+  background:
+    repeating-linear-gradient(45deg, rgba(201, 168, 76, 0.05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(201, 168, 76, 0.05) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #2b0f0d 0%, #1e0a09 100%);
+  border-left: 1px solid rgba(201, 168, 76, 0.22);
+  border-right: 1px solid rgba(201, 168, 76, 0.22);
+}
+.lj-paper {
+  position: relative;
+  padding: 22px 14px 26px 0;
+  background-color: var(--lj-paper);
+  background-image:
+    radial-gradient(120% 60% at 50% 18%, rgba(214, 178, 96, 0.075), rgba(0, 0, 0, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .018' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .7 0 0 0 0 .42 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .78 0 0 0 0 .55 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.42),
+    0 0 0 4px #200b0a,
+    0 0 0 5px rgba(201, 168, 76, 0.16),
+    inset 0 0 46px rgba(0, 0, 0, 0.55);
+}
+.lj-title {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 0 0 26px 14px; color: var(--gold); opacity: 0.85;
+  font-family: var(--font-cjk); font-size: 1.05rem; letter-spacing: 0.5em; line-height: 1;
+}
+.lj-title span { padding-left: 0.5em; }
+.lj-title::before, .lj-title::after {
+  content: ""; flex: 0 1 64px; height: 1px;
+  background: linear-gradient(90deg, rgba(201, 168, 76, 0), rgba(201, 168, 76, 0.6));
+}
+.lj-title::after { transform: scaleX(-1); }
+
+/* ── Línea, hilo y nodos ── */
+.lj-line { position: relative; }
+.lj-line::before {
+  /* hilo sin JS: una línea dorada fina */
+  content: ""; position: absolute; left: var(--lj-wx); top: calc(var(--lj-han) / 2); bottom: 40px; width: 1px;
+  margin-left: -0.5px; background: linear-gradient(180deg, rgba(201, 168, 76, 0.7), rgba(201, 168, 76, 0.15));
+}
+.lj-ready .lj-line::before { display: none; }
+
+#linaje .linaje-list { list-style: none; margin: 0; padding: 0 0 0 var(--lj-pad); position: relative; z-index: 2; }
+#linaje .linaje-item { position: relative; padding-bottom: 44px; }
+#linaje .linaje-item:last-child { padding-bottom: 6px; }
+
+.lj-node {
+  position: absolute; z-index: 3;
+  left: calc(var(--lj-wx) - var(--lj-pad) - var(--lj-node) / 2);
+  top: calc(var(--lj-han) / 2 - var(--lj-node) / 2);
+  width: var(--lj-node); height: var(--lj-node);
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #211808, #0d0905 75%);
+  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.3), 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.lj-node::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gold), 0 0 14px rgba(224, 192, 107, 0.45);
+  opacity: 1; transition: opacity 0.6s var(--ease-out);
+}
+.lj-node-ic { width: 58%; height: 58%; fill: var(--gold); transition: opacity 0.6s var(--ease-out); }
+.linaje-item[data-mark="crane"] .lj-node-ic {
+  fill: none; stroke: var(--gold); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+}
+.lj-node-ic .lj-ic-thin { stroke-width: 0.9; opacity: 0.8; }
+.lj-on .linaje-item:not(.is-lit) .lj-node::before { opacity: 0; }
+.lj-on .linaje-item:not(.is-lit) .lj-node-ic { opacity: 0.38; }
+
+.lj-spark {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  pointer-events: none; opacity: 0; overflow: visible;
+}
+.lj-spark line { stroke: #f6e3a4; stroke-width: 1.4; stroke-linecap: round; }
+.lj-spark circle { fill: rgba(255, 236, 170, 0.55); }
+.is-spark .lj-spark { animation: ljSpark 0.62s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes ljSpark {
+  0% { opacity: 0; transform: scale(0.35) rotate(0deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.35) rotate(14deg); }
+}
+
+/* Hilo de hierro generado por JS */
+.lj-wire { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.lj-wire-track { opacity: 0.16; }
+.lj-hair { fill: none; stroke: #f0d790; stroke-width: 0.55; stroke-linecap: round; opacity: 0.55; }
+.lj-bridge .lj-br-line {
+  fill: none; stroke: var(--gold-lt); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 0;
+}
+.lj-bridge .lj-br-fill { fill: var(--lj-paper); }
+.lj-bridge .lj-br-halo { fill: var(--lj-paper); opacity: 0.92; }
+.lj-on .lj-bridge .lj-br-line { stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+.lj-on .lj-bridge .lj-br-fill, .lj-on .lj-bridge .lj-br-halo { opacity: 0; transition: opacity 0.5s ease; }
+.lj-on .lj-bridge.is-drawn .lj-br-line { stroke-dashoffset: 0; }
+.lj-on .lj-bridge.is-drawn .lj-br-fill { opacity: 1; }
+.lj-on .lj-bridge.is-drawn .lj-br-halo { opacity: 0.92; }
+.lj-on .lj-bridge .lj-br-b .lj-br-line { transition-delay: 0.18s; }
+
+/* Aro Tit Sin: mitad trasera bajo el nodo, mitad delantera encima */
+.lj-ring { position: absolute; left: 0; top: 0; width: 46px; height: 20px; margin: -10px 0 0 -23px; pointer-events: none; overflow: visible; }
+.lj-ring--back { z-index: 2; }
+.lj-ring--front { z-index: 4; }
+.lj-on .lj-ring { will-change: transform; }
+.lj-static .lj-ring { display: none; }
+
+/* ── Tarjetas ── */
+#linaje .linaje-card p { max-width: 52ch; color: rgba(245, 240, 232, 0.84); }
+.lj-name-row { display: flex; align-items: center; gap: 12px; min-height: var(--lj-han); margin-bottom: 12px; }
+#linaje .linaje-han {
+  display: block; font-size: calc(var(--lj-han) * 0.84); line-height: 1.2; letter-spacing: 0.06em;
+  color: var(--lj-ink);
+}
+.lj-hanzi { display: flex; gap: 2px; flex: none; }
+.lj-hanzi > span { display: block; width: var(--lj-han); height: var(--lj-han); }
+.lj-hanzi svg { display: block; overflow: visible; }
+.lj-hw .linaje-han {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+#linaje .linaje-name { margin: 0 0 2px; }
+#linaje .linaje-dates { color: #b49b5c; }
+
+/* Sello rojo (印章) */
+.lj-seal { position: relative; flex: none; width: var(--lj-seal); height: var(--lj-seal); transform: rotate(-4deg); }
+.lj-seal > span {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 3px;
+  background: radial-gradient(circle at 40% 35%, #bd2a22, var(--lj-seal-red) 60%, #861612);
+  color: #f4e5c6; font-family: var(--font-cjk); font-weight: 700;
+  font-size: calc(var(--lj-seal) * 0.58); line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--lj-seal-red), inset 0 0 0 3px rgba(244, 229, 198, 0.82);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.15'/%3E%3C/filter%3E%3Crect width='48' height='48' filter='url(%23w)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.15'/%3E%3C/filter%3E%3Crect width='48' height='48' filter='url(%23w)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.lj-seal::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 7px;
+  background: rgba(168, 34, 29, 0.55); filter: blur(4px); opacity: 0;
+}
+.lj-on .linaje-item:not(.is-sealed) .lj-seal { opacity: 0; }
+.lj-on .is-stamping .lj-seal { animation: ljStamp 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) both; }
+.lj-on .is-stamping .lj-seal::after { animation: ljInk 0.75s ease-out both; }
+@keyframes ljStamp {
+  0% { opacity: 0; transform: scale(1.15) rotate(-12deg); }
+  45% { opacity: 1; transform: scale(0.95) rotate(-3deg); }
+  70% { transform: scale(1.02) rotate(-4.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+@keyframes ljInk {
+  0% { opacity: 0; transform: scale(0.7); }
+  35% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* Respaldo si falla Hanzi Writer: el nombre aparece a pinceladas */
+.lj-ch { display: inline-block; }
+.lj-on .linaje-item.lj-brush:not(.is-written) .lj-ch { opacity: 0; transform: translateY(8px) scale(0.92); }
+.lj-on .lj-brush .lj-ch {
+  transition: opacity 0.55s ease, transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 0.16s);
+}
+
+/* ── Nota final del club ── */
+#linaje .linaje-club { margin: 34px 10px 0; }
+
+/* ── Escritorio ── */
+@media (min-width: 1000px) {
+  #linaje {
+    --lj-inset: 16px;
+    --lj-wx: 32px;
+    --lj-pad: 84px;
+    --lj-han: 54px;
+    --lj-seal: 42px;
+    --lj-node: 40px;
+  }
+  .lj-scroll { margin-inline: 0; padding-top: 40px; }
+  .lj-roller--top { height: 14px; }
+  .lj-roller--bottom { height: 24px; margin-top: -12px; }
+  .lj-roller--bottom::before { border-radius: 12px; }
+  .lj-knob { height: 36px; top: -6px; border-radius: 6px; }
+  .lj-sheet { padding: 34px 12px 30px; }
+  .lj-paper { padding: 40px 40px 44px 0; }
+  .lj-title { margin: 0 0 40px 40px; font-size: 1.25rem; }
+  #linaje .linaje-item { padding-bottom: 72px; }
+  #linaje .linaje-card {
+    display: grid; grid-template-columns: calc(var(--lj-han) + 6px) minmax(0, 1fr); gap: 28px; align-items: start;
+  }
+  .lj-name-row { flex-direction: column; gap: 14px; margin: 0; }
+  .lj-hanzi { flex-direction: column; gap: 4px; }
+  #linaje .linaje-han { writing-mode: vertical-rl; font-size: calc(var(--lj-han) * 0.84); letter-spacing: 0.12em; }
+  .lj-text { padding-top: 6px; }
+  .lj-ring { width: 58px; height: 24px; margin: -12px 0 0 -29px; }
+  .lj-spark { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+  #linaje .linaje-club { margin: 44px 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lj-ring { display: none; }
+  .is-spark .lj-spark, .lj-on .is-stamping .lj-seal, .lj-on .is-stamping .lj-seal::after { animation: none; }
+}

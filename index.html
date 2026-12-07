@@ -64,6 +64,7 @@
   <link rel="preload" as="image" href="assets/images/hero-hung-gar-bg.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/styles.css?v=premium-2026-12" />
   <link rel="stylesheet" href="css/premium.css?v=premium-2026-12" />
+  <link rel="stylesheet" href="css/linaje.css">
 
   <!-- Netlify Identity (para CMS admin flotante) -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
@@ -567,6 +568,22 @@
      LINAJE · HISTORIA DEL HUNG GAR
 ══════════════════════════════════════ -->
 <section id="linaje" aria-labelledby="linaje-heading">
+  <svg class="lj-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="lj-paw" viewBox="0 0 24 24">
+        <path d="M12 21.2c-3.7 0-6.3-2.1-6.3-4.6 0-2.2 2.2-3.3 3.7-4.9.9-1 1.5-1.8 2.6-1.8s1.7.8 2.6 1.8c1.5 1.6 3.7 2.7 3.7 4.9 0 2.5-2.6 4.6-6.3 4.6z"/>
+        <ellipse cx="4.7" cy="10.4" rx="1.8" ry="2.5" transform="rotate(-24 4.7 10.4)"/>
+        <ellipse cx="8.9" cy="5.6" rx="1.9" ry="2.6" transform="rotate(-8 8.9 5.6)"/>
+        <ellipse cx="15.1" cy="5.6" rx="1.9" ry="2.6" transform="rotate(8 15.1 5.6)"/>
+        <ellipse cx="19.3" cy="10.4" rx="1.8" ry="2.5" transform="rotate(24 19.3 10.4)"/>
+      </symbol>
+      <symbol id="lj-feather" viewBox="0 0 24 24">
+        <path class="lj-ic-line" d="M4.5 22 C8.5 15.5 12.5 9.5 19.5 2.2"/>
+        <path class="lj-ic-line" d="M19.5 2.2 C14 3 9.6 7.2 8.2 13.4 C7.8 15.4 8.1 16.9 8.7 17.7 C10.6 17.4 12.4 16.4 13.9 15 L12.6 14.3 L15.1 13.6 C16.9 11.4 18.3 8.6 18.9 6 C19.3 4.6 19.5 3.4 19.5 2.2"/>
+        <path class="lj-ic-line lj-ic-thin" d="M10.2 12.6 L13.4 9.9 M11.3 15.2 L15.6 11.6 M12.6 7.9 L15.9 5.8"/>
+      </symbol>
+    </defs>
+  </svg>
   <div class="container">
     <div class="linaje-grid">
 
@@ -590,74 +607,114 @@
         </p>
       </div>
 
-      <div class="linaje-timeline">
-        <div class="linaje-track" aria-hidden="true"><span class="linaje-progress"></span></div>
-        <ol class="linaje-list">
-          <li class="linaje-item reveal">
-            <span class="linaje-dot" aria-hidden="true"></span>
-            <div class="linaje-card">
-              <span class="linaje-han" lang="zh-Hant">黃飛鴻</span>
-              <h3 class="linaje-name">Wong Fei Hung</h3>
-              <span class="linaje-dates">Cantón, siglo XIX</span>
-              <p>
-                Médico y maestro en su clínica Po Chi Lam (<span lang="zh-Hant" class="cjk">寶芝林</span>).
-                Es una figura real, pero su biografía llega mezclada con la novela y el cine, y sus
-                fechas varían según la fuente.
-              </p>
+      <div class="linaje-timeline lj-scroll" data-lj-scroll>
+        <div class="lj-roller lj-roller--top" aria-hidden="true">
+          <svg class="lj-cord" viewBox="0 0 120 30" preserveAspectRatio="none" focusable="false">
+            <path d="M14 30 L60 5 L106 30"/>
+          </svg>
+          <span class="lj-hook"></span>
+        </div>
+        <div class="lj-reveal">
+          <div class="lj-sheet">
+            <div class="lj-paper">
+              <p class="lj-title" aria-hidden="true"><span lang="zh-Hant">洪家拳</span></p>
+              <div class="lj-line">
+                <ol class="linaje-list">
+                  <li class="linaje-item" data-mark="tiger">
+                    <span class="lj-node" aria-hidden="true"><svg class="lj-node-ic" focusable="false"><use href="#lj-paw"/></svg></span>
+                    <div class="linaje-card">
+                      <div class="lj-name-row">
+                        <span class="linaje-han" lang="zh-Hant">黃飛鴻</span>
+                        <span class="lj-seal" aria-hidden="true"><span lang="zh-Hant">黃</span></span>
+                      </div>
+                      <div class="lj-text">
+                        <h3 class="linaje-name">Wong Fei Hung</h3>
+                        <span class="linaje-dates">Cantón, siglo XIX</span>
+                        <p>
+                          Médico y maestro en su clínica Po Chi Lam (<span lang="zh-Hant" class="cjk">寶芝林</span>).
+                          Es una figura real, pero su biografía llega mezclada con la novela y el cine, y sus
+                          fechas varían según la fuente.
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="linaje-item" data-mark="crane">
+                    <span class="lj-node" aria-hidden="true"><svg class="lj-node-ic" focusable="false"><use href="#lj-feather"/></svg></span>
+                    <div class="linaje-card">
+                      <div class="lj-name-row">
+                        <span class="linaje-han" lang="zh-Hant">林世榮</span>
+                        <span class="lj-seal" aria-hidden="true"><span lang="zh-Hant">林</span></span>
+                      </div>
+                      <div class="lj-text">
+                        <h3 class="linaje-name">Lam Sai Wing</h3>
+                        <span class="linaje-dates">c. 1860-1943</span>
+                        <p>
+                          Alumno destacado de Wong Fei Hung. Con sus discípulos fijó el sistema por escrito en tres
+                          manuales, uno por cada forma, y llevó la enseñanza a Hong Kong.
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="linaje-item" data-mark="tiger">
+                    <span class="lj-node" aria-hidden="true"><svg class="lj-node-ic" focusable="false"><use href="#lj-paw"/></svg></span>
+                    <div class="linaje-card">
+                      <div class="lj-name-row">
+                        <span class="linaje-han" lang="zh-Hant">趙教</span>
+                        <span class="lj-seal" aria-hidden="true"><span lang="zh-Hant">趙</span></span>
+                      </div>
+                      <div class="lj-text">
+                        <h3 class="linaje-name">Chiu Kau</h3>
+                        <span class="linaje-dates">1895-1995</span>
+                        <p>
+                          Discípulo de Lam Sai Wing. Desde 1935 enseñó Hung Gar y dit da
+                          (<span lang="zh-Hant" class="cjk">跌打</span>, el cuidado de golpes y caídas) en Hong Kong,
+                          junto a su esposa, Siu Ying.
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="linaje-item" data-mark="crane">
+                    <span class="lj-node" aria-hidden="true"><svg class="lj-node-ic" focusable="false"><use href="#lj-feather"/></svg></span>
+                    <div class="linaje-card">
+                      <div class="lj-name-row">
+                        <span class="linaje-han" lang="zh-Hant">趙威</span>
+                        <span class="lj-seal" aria-hidden="true"><span lang="zh-Hant">趙</span></span>
+                      </div>
+                      <div class="lj-text">
+                        <h3 class="linaje-name">Chiu Wai</h3>
+                        <span class="linaje-dates">1931-2023</span>
+                        <p>
+                          Hijo de Chiu Kau. Entrenó con sus padres desde niño y abrió su propia escuela en Hong Kong
+                          en 1957. Su hijo Chiu Kwok Kei (<span lang="zh-Hant" class="cjk">趙國基</span>) continuó la
+                          escuela familiar. La fecha de su fallecimiento la da la escuela de Gam Bok Yin.
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="linaje-item" data-mark="tiger">
+                    <span class="lj-node" aria-hidden="true"><svg class="lj-node-ic" focusable="false"><use href="#lj-paw"/></svg></span>
+                    <div class="linaje-card">
+                      <div class="lj-name-row">
+                        <span class="linaje-han" lang="zh-Hant">金博賢</span>
+                        <span class="lj-seal" aria-hidden="true"><span lang="zh-Hant">金</span></span>
+                      </div>
+                      <div class="lj-text">
+                        <h3 class="linaje-name">Gam Bok Yin</h3>
+                        <span class="linaje-dates">Graham Player</span>
+                        <p>
+                          Fundó en 1996 la Hung Kuen Academy (<span lang="zh-Hant" class="cjk">洪拳學社</span>) de
+                          Hong Kong, rama de la familia Chiu. Su escuela presenta su línea a través de Chiu Wai y de
+                          Chiu Kwok Kei.
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
             </div>
-          </li>
-          <li class="linaje-item reveal">
-            <span class="linaje-dot" aria-hidden="true"></span>
-            <div class="linaje-card">
-              <span class="linaje-han" lang="zh-Hant">林世榮</span>
-              <h3 class="linaje-name">Lam Sai Wing</h3>
-              <span class="linaje-dates">c. 1860-1943</span>
-              <p>
-                Alumno destacado de Wong Fei Hung. Con sus discípulos fijó el sistema por escrito en tres
-                manuales, uno por cada forma, y llevó la enseñanza a Hong Kong.
-              </p>
-            </div>
-          </li>
-          <li class="linaje-item reveal">
-            <span class="linaje-dot" aria-hidden="true"></span>
-            <div class="linaje-card">
-              <span class="linaje-han" lang="zh-Hant">趙教</span>
-              <h3 class="linaje-name">Chiu Kau</h3>
-              <span class="linaje-dates">1895-1995</span>
-              <p>
-                Discípulo de Lam Sai Wing. Desde 1935 enseñó Hung Gar y dit da
-                (<span lang="zh-Hant" class="cjk">跌打</span>, el cuidado de golpes y caídas) en Hong Kong,
-                junto a su esposa, Siu Ying.
-              </p>
-            </div>
-          </li>
-          <li class="linaje-item reveal">
-            <span class="linaje-dot" aria-hidden="true"></span>
-            <div class="linaje-card">
-              <span class="linaje-han" lang="zh-Hant">趙威</span>
-              <h3 class="linaje-name">Chiu Wai</h3>
-              <span class="linaje-dates">1931-2023</span>
-              <p>
-                Hijo de Chiu Kau. Entrenó con sus padres desde niño y abrió su propia escuela en Hong Kong
-                en 1957. Su hijo Chiu Kwok Kei (<span lang="zh-Hant" class="cjk">趙國基</span>) continuó la
-                escuela familiar. La fecha de su fallecimiento la da la escuela de Gam Bok Yin.
-              </p>
-            </div>
-          </li>
-          <li class="linaje-item reveal">
-            <span class="linaje-dot" aria-hidden="true"></span>
-            <div class="linaje-card">
-              <span class="linaje-han" lang="zh-Hant">金博賢</span>
-              <h3 class="linaje-name">Gam Bok Yin</h3>
-              <span class="linaje-dates">Graham Player</span>
-              <p>
-                Fundó en 1996 la Hung Kuen Academy (<span lang="zh-Hant" class="cjk">洪拳學社</span>) de
-                Hong Kong, rama de la familia Chiu. Su escuela presenta su línea a través de Chiu Wai y de
-                Chiu Kwok Kei.
-              </p>
-            </div>
-          </li>
-        </ol>
+          </div>
+        </div>
+        <div class="lj-roller lj-roller--bottom" aria-hidden="true"><span class="lj-knob lj-knob--l"></span><span class="lj-knob lj-knob--r"></span></div>
 
         <div class="linaje-club">
           <p>
@@ -1840,6 +1897,7 @@
 <script src="js/cms-loader.js?v=premium-2026-12"></script>
 <!-- Capa premium: Lenis + GSAP (se degrada sin CDN) -->
 <script defer src="js/premium.js?v=premium-2026-12"></script>
+<script src="js/linaje.js" defer></script>
 <script>
   // Año actual en footer
   document.getElementById('year').textContent = new Date().getFullYear();
