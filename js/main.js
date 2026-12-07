@@ -198,7 +198,7 @@ const sectionObserver = new IntersectionObserver((entries) => {
       if (activeLink) activeLink.classList.add('active-nav');
     }
   });
-}, { threshold: 0.4 });
+}, { threshold: 0, rootMargin: '-45% 0px -50% 0px' }); // franja central: vale también para secciones muy altas o fijadas
 
 sections.forEach(s => sectionObserver.observe(s));
 

@@ -31,8 +31,13 @@ Pagina web Hung gar/
 | 3 | **Nuestro Club** | `#club` | CD Kung Fu Ardoi — misión y valores |
 | 4 | **Nuestro Shifu** | `#shifu` | Juan Cruz Izura — perfil y logros |
 | 5 | **Disciplinas** | `#disciplinas` | Wushu, Taolu, Sanda, Preparación Física |
+| 5b | **Linaje** | `#linaje` | Historia y línea Wong Fei Hung → Gam Bok Yin (línea dorada con scroll) |
+| 5c | **Las formas** | `#formas` | Momento principal: tres formas de mano vacía (escenario fijado en escritorio, tarjetas deslizables en móvil) |
+| 5d | **Conceptos** | `#conceptos` | Pestañas: cinco animales, cinco elementos (rueda SVG), doce puentes |
+| 5e | **Glosario** | `#glosario` | 18 términos confirmados (caracteres, jyutping, español) |
 | 6 | **Campeonatos** | `#campeonatos` | VII Torneo Wushu Ardoi — medallas animadas |
 | 7 | **Equipo** | `#equipo` | Categorías de alumnado |
+| 7c | **Cintas** | `#cintas` | Orden de colores de cinta (sin tiempos) + foto de la sala |
 | 8 | **Galería** | `#galeria` | Fotos con filtros por categoría |
 | 9 | **Filosofía** | `#filosofia` | Los 5 pilares filosóficos del Kung Fu |
 | 10 | **Actividades** | `#actividades` | Actividades complementarias y seguridad |
@@ -46,9 +51,9 @@ Pagina web Hung gar/
 ## Diseño
 
 - **Paleta:** Negro profundo `#080808` + Oro `#c9a84c` + Rojo `#9b1b1b`
-- **Tipografía:** [Cinzel](https://fonts.google.com/specimen/Cinzel) (títulos) + [Inter](https://fonts.google.com/specimen/Inter) (cuerpo) + [Raleway](https://fonts.google.com/specimen/Raleway) (etiquetas)
+- **Tipografía:** [Cinzel](https://fonts.google.com/specimen/Cinzel) (títulos) + [Inter](https://fonts.google.com/specimen/Inter) (cuerpo y etiquetas); caracteres chinos con Noto Serif TC (subconjunto `text=`: si se añaden caracteres nuevos, hay que añadirlos al enlace de la fuente en `<head>`)
 - **Estilo:** Dark luxury, cinematic, premium sports branding
-- **Animaciones:** Scroll reveal, contadores animados, parallax, tilt en cards
+- **Animaciones:** `js/premium.js` + `css/premium.css`: GSAP 3.15.1 (ScrollTrigger, SplitText) y Lenis 1.3.30 por CDN con SRI. Respeta `prefers-reduced-motion`; en móvil no hay pins ni scrub
 
 ---
 

@@ -233,7 +233,7 @@ p { text-wrap: pretty; }
 .js .forma:not(.is-inked) .forma-glyph-fill { clip-path: inset(0 100% 0 0); }
 .forma-name { font-size: 1.35rem; letter-spacing: 0.04em; line-height: 1.2; color: var(--white); margin-bottom: 6px; }
 .forma-han { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.forma-meaning { font-family: var(--font-head); font-size: 1rem; color: var(--gold); margin-bottom: 12px; line-height: 1.5; }
+.forma-meaning { font-family: var(--font-body); font-size: 1.02rem; font-weight: 400; color: var(--gold); margin-bottom: 12px; line-height: 1.55; }
 .forma-text p:last-child { color: rgba(245, 240, 232, 0.78); }
 
 .formas-dots { display: flex; justify-content: center; gap: 10px; padding-top: 18px; }
@@ -351,11 +351,11 @@ p { text-wrap: pretty; }
 .glosario-header { max-width: 640px; margin-bottom: 28px; }
 .glosario-header h2 { margin-bottom: 18px; }
 .glosario-grid { display: grid; }
-.term { position: relative; padding: 16px 0 16px 84px; border-bottom: 1px solid var(--line); min-height: 76px; }
+.term { position: relative; padding: 16px 0 16px 92px; border-bottom: 1px solid var(--line); min-height: 76px; }
 .term dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 4px; }
 .term-han {
-  position: absolute; left: 0; top: 16px; width: 72px;
-  font-family: var(--font-cjk); font-size: 1.7rem; line-height: 1.1; color: var(--gold); letter-spacing: 0.02em;
+  position: absolute; left: 0; top: 14px; width: 84px; white-space: nowrap;
+  font-family: var(--font-cjk); font-size: 1.55rem; line-height: 1.1; color: var(--gold); letter-spacing: 0;
 }
 .term-name { font-family: var(--font-head); font-size: 1.05rem; color: var(--white); }
 .term-jp { font-size: 0.85rem; color: var(--gray-lt); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
@@ -368,7 +368,7 @@ p { text-wrap: pretty; }
   .glosario-grid { grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
   .js .glosario-grid:not(.is-open) .term:nth-child(n+9) { display: block; }
   .js .glosario-more { display: none; }
-  .term-han { font-size: 1.9rem; }
+  .term-han { font-size: 1.7rem; }
 }
 
 /* ================================================================
@@ -437,3 +437,12 @@ p { text-wrap: pretty; }
 
 /* Línea del linaje con scroll (escritorio): el punto se enciende cuando llega la línea */
 .linaje-scrub .linaje-item:not(.is-lit) .linaje-dot { background: var(--black); }
+
+/* Ajustes móviles tras revisión a 375/414 px */
+@media (max-width: 640px) {
+  .porque-quote { right: 0; max-width: 240px; }
+  .porque-quote-text, .linaje-note, .actividades-grid p, .seguridad-item, .actividades-list .actividad-text { font-size: 1rem; }
+  .contacto-detail-value { display: flex !important; align-items: center; min-height: 44px; }
+  .footer-legal a { padding: 12px 0; }
+  .hero-kanji { right: 0; }
+}
