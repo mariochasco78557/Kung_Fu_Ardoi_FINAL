@@ -148,7 +148,6 @@
       chars = split.chars;
     }
     hero
-      .from('.hero-kanji', { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
       .from('.hero-eyebrow', { y: 14, opacity: 0, duration: 0.8 }, 0.05)
       .from('.hero-title-line1', { y: 18, opacity: 0, duration: 0.9 }, 0.12)
       .from(chars, { yPercent: 35, opacity: 0, duration: 1, stagger: 0.04 }, 0.2)
@@ -165,7 +164,7 @@
   mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
     const st = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.hero-content', { yPercent: 10, opacity: 0.25, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero-kanji', { yPercent: -14, ease: 'none', scrollTrigger: { ...st } });
+    gsap.to('.hero-art', { yPercent: -8, ease: 'none', scrollTrigger: { ...st } });
   });
 
   /* 5c. Linaje: ahora vive en js/linaje.js (pergamino, hilo de hierro y nombres trazados). */

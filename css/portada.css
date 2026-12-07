@@ -1,0 +1,183 @@
+/* ================================================================
+   PORTADA · CALIGRAFÍA VIVA + SILUETA DE TINTA (2026-12)
+   Fondo negro con papel de arroz, 洪家拳 trazo a trazo en oro
+   (Hanzi Writer, js/portada.js), sello rojo y una silueta de tinta
+   sin rasgos. Mobile first. Sin JS o con movimiento reducido: todo
+   estático y visible. Espacio reservado por CSS: sin saltos de layout.
+   ================================================================ */
+
+#hero {
+  --hz: clamp(62px, min(21vw, calc((100svh - 560px) / 3.2)), 96px); /* lado de cada carácter */
+  --hz-gap: calc(var(--hz) * 0.05);
+  --hz-gold: #d4b25a;
+  --lj-seal: calc(var(--hz) * 0.4);
+  --lj-seal-red: #a8221d;
+  background: #080808;
+}
+
+/* ── Papel de arroz: ruido fino + nubes de fibra, SVG en línea (sin peticiones) ── */
+#hero .hero-pattern {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .86 0 0 0 0 .7 0 0 0 .34 -.13'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 38% 26% at 22% 30%, rgba(236, 222, 192, 0.028), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 70% 70%, rgba(236, 222, 192, 0.022), transparent 70%),
+    radial-gradient(ellipse 50% 20% at 50% 8%, rgba(236, 222, 192, 0.02), transparent 70%);
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Luz cálida tras la caligrafía y viñeta suave */
+#hero .hero-overlay {
+  background:
+    radial-gradient(ellipse 46% 40% at 82% 26%, rgba(201, 168, 76, 0.10), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 10% 92%, rgba(155, 27, 27, 0.10), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ── Silueta de tinta: sombra dorada muy tenue tras la caligrafía ── */
+.hero-ink {
+  position: absolute;
+  z-index: 1;
+  left: -7vw;
+  top: 74px;
+  width: auto;
+  height: min(58svh, 470px);
+  fill: #c9a84c;
+  opacity: 0.15;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.35) 100%);
+}
+.hero-ink-ground { opacity: 0.55; }
+.js .hero-ink { opacity: 0; transition: opacity 2.2s ease 0.1s; }
+.js .hero-ink.is-in { opacity: 0.15; }
+
+/* ── Caligrafía ── */
+.hero-art {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  /* Móvil: bloque en flujo con la altura exacta de la columna */
+  height: calc(var(--hz) * 3 + var(--hz-gap) * 2);
+  margin: 84px clamp(20px, 5vw, 80px) 0;
+}
+.hero-callig {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-gap);
+  width: var(--hz);
+}
+.hz-cell {
+  position: relative;
+  display: block;
+  width: var(--hz);
+  height: var(--hz);
+}
+.hz-glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-cjk);
+  font-weight: 700;
+  font-size: calc(var(--hz) * 0.9);
+  line-height: 1;
+  color: var(--hz-gold);
+  text-shadow: 0 0 24px rgba(201, 168, 76, 0.22);
+}
+.hz-ink { position: absolute; inset: 0; display: block; }
+.hz-ink svg { display: block; overflow: visible; filter: drop-shadow(0 0 14px rgba(201, 168, 76, 0.22)); }
+.hz-ink svg path[stroke] { stroke: url(#hz-gold) var(--hz-gold); }
+
+/* Con escritura animada: los glifos de texto se ocultan; si Hanzi Writer falla vuelven con fundido */
+.hero-callig.hz-on .hz-glyph { opacity: 0; }
+.hero-callig.hz-static .hz-glyph {
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+.hero-callig.hz-static .hz-cell:nth-child(2) .hz-glyph { transition-delay: 0.18s; }
+.hero-callig.hz-static .hz-cell:nth-child(3) .hz-glyph { transition-delay: 0.36s; }
+
+/* Sello rojo (estilo .lj-seal de css/linaje.css): a la izquierda del último carácter */
+.hero-seal {
+  position: absolute;
+  bottom: calc(var(--hz) * 0.06);
+  left: calc(-1 * (var(--lj-seal) + var(--hz) * 0.06));
+}
+.hero-callig.hz-on:not(.is-sealed) .hero-seal { opacity: 0; }
+.hero-callig.is-stamping .hero-seal { animation: ljStamp 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) both; }
+.hero-callig.is-stamping .hero-seal::after { animation: ljInk 0.9s ease-out both; }
+
+/* ── Contenido en móvil: debajo de la caligrafía, sin solaparse ── */
+@media (max-width: 899px) {
+  #hero {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  #hero .hero-content {
+    padding-top: 14px;
+    padding-bottom: 36px;
+  }
+  .hero-stats { padding: 0 clamp(20px, 5vw, 80px) 36px; margin-top: 0; }
+}
+@media (max-width: 480px) {
+  #hero .hero-content { padding-bottom: 28px; }
+  #hero .hero-divider { margin: 22px 0; gap: 12px; }
+  #hero .hero-divider-text { letter-spacing: 0.2em; white-space: nowrap; }
+  #hero .hero-tagline { margin-top: 20px; }
+}
+
+@media (max-width: 380px) {
+  #hero { --hz: clamp(58px, min(20vw, calc((100svh - 540px) / 3.2)), 84px); }
+  .hero-art { margin-top: 78px; }
+}
+
+/* ── Escritorio: columna vertical a la derecha, silueta entre título y caligrafía ── */
+@media (min-width: 900px) {
+  #hero {
+    --hz: clamp(104px, 16.5vh, 168px);
+    --hz-gap: calc(var(--hz) * 0.04);
+  }
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+  .hero-callig {
+    top: 50%;
+    right: clamp(56px, 10vw, 190px);
+    transform: translateY(-46%);
+  }
+  .hero-ink {
+    left: auto;
+    top: auto;
+    right: calc(clamp(56px, 10vw, 190px) + var(--hz) * 0.9);
+    bottom: 5vh;
+    height: min(80vh, 760px);
+    opacity: 0.13;
+  }
+  .js .hero-ink.is-in { opacity: 0.13; }
+  #hero .hero-overlay {
+    background:
+      radial-gradient(ellipse 34% 52% at 86% 48%, rgba(201, 168, 76, 0.09), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 6% 96%, rgba(155, 27, 27, 0.12), transparent 70%),
+      radial-gradient(ellipse 110% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+  }
+  .hero-stats {
+    flex-direction: row;
+    gap: 40px;
+    bottom: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-ink { transition: none; opacity: 0.15; }
+  .hero-callig .hz-glyph, .hero-callig .hero-seal { opacity: 1 !important; transition: none; animation: none !important; }
+}
