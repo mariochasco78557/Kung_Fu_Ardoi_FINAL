@@ -29,13 +29,16 @@ const mobileNavClose = document.getElementById('mobile-nav-close');
 
 function setMobileNav(open) {
   if (!mobileNav || !hamburger) return;
+  const wasOpen = mobileNav.classList.contains('open');
 
   mobileNav.classList.toggle('open', open);
   hamburger.classList.toggle('active', open);
   hamburger.setAttribute('aria-expanded', String(open));
-  hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  hamburger.setAttribute('aria-label', 'Abrir menú');
   document.body.style.overflow = open ? 'hidden' : '';
   if (window.__lenis) open ? window.__lenis.stop() : window.__lenis.start();
+  if (open) { mobileNavClose?.focus(); }
+  else if (wasOpen) { setTimeout(() => hamburger.focus(), 0); }
 }
 
 window.addEventListener('scroll', () => {
