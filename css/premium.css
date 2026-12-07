@@ -519,3 +519,7 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   .fil-pillar-desc, .seguridad-check, .tarifa-note, .footer-copy, .footer-colabs,
   .linaje-dates, .nav-logo-text .club-name, .tarifa-includes li::before { font-size: 0.8125rem; }
 }
+
+/* Pausa de animaciones infinitas fuera de pantalla (clase la pone premium.js) */
+.marquee-band.is-offscreen .marquee-track,
+#horarios.is-offscreen .mv-badge-dot::after { animation-play-state: paused; }

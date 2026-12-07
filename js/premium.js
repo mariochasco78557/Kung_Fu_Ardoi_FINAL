@@ -100,6 +100,16 @@
     }, { passive: true });
   }
 
+  /* ── 3b. Animaciones infinitas solo mientras se ven ──
+     La cinta (marquee) y el pulso del horario de hoy recalculaban estilo en cada fotograma
+     aunque estuvieran fuera de pantalla. */
+  if ('IntersectionObserver' in window) {
+    const offObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
+    });
+    document.querySelectorAll('.marquee-band, #horarios').forEach((el) => offObs.observe(el));
+  }
+
   /* ── 4. LENIS (scroll suave) ── */
   let lenis = null;
   if (window.Lenis && !reduceMotion && finePointer) {

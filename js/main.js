@@ -11,7 +11,12 @@
   function hideLoader() {
     if (done) return;
     done = true;
-    if (loader) loader.classList.add('hidden');
+    if (loader) {
+      loader.classList.add('hidden');
+      // Tras el fundido, fuera del render: si no, sus animaciones infinitas (una anima `left`)
+      // siguen recalculando estilo y layout en cada fotograma con el loader ya invisible.
+      setTimeout(() => { loader.style.display = 'none'; }, 800);
+    }
     window.__ardoiLoaded = true;
     document.dispatchEvent(new CustomEvent('ardoi:loaded'));
   }
