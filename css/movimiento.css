@@ -7,8 +7,8 @@
 
 /* ── 1. GLOSARIO: términos como botones y cuaderno de trazos ── */
 .mv-term-btn {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
-  width: 100%; min-height: 44px; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 4px 10px;
+  width: 100%; min-height: 44px; margin: -8px 0 -4px; padding: 0;
   background: none; border: 0; color: inherit; font: inherit; text-align: left;
   cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -134,12 +134,13 @@
 @media (max-width: 420px) { .mv .elementos-list > div::before { left: -8px; } }
 
 /* ── 4. TÍTULOS: barrido de pincel y sello rojo ── */
+.mv-wipe { display: block; }
 .mv-wipe-ready .mv-wipe {
   clip-path: polygon(-30% -20%, -14% -20%, -22% 15%, -10% 38%, -24% 62%, -12% 86%, -20% 120%, -30% 120%);
 }
 .mv-wipe-ready .mv-wipe.mv-inked {
   clip-path: polygon(-30% -20%, 128% -20%, 116% 15%, 132% 38%, 112% 62%, 126% 86%, 114% 120%, -30% 120%);
-  transition: opacity 0.9s ease, transform 0.9s ease, clip-path 1.25s cubic-bezier(0.55, 0.05, 0.25, 1) 0.12s;
+  transition: clip-path 1.25s cubic-bezier(0.55, 0.05, 0.25, 1) 0.12s;
 }
 .mv-wipe-ready .mv-wipe.mv-done { clip-path: none; }
 .mv-seal {
@@ -191,20 +192,20 @@
   position: absolute; display: block; width: 80vmax; height: 80vmax;
   left: -18vmax; bottom: -40vmax; border-radius: 50%;
   background:
-    radial-gradient(ellipse 26% 44% at 42% 50%, rgba(236, 222, 192, 0.075), transparent 70%),
-    radial-gradient(ellipse 18% 30% at 60% 36%, rgba(236, 222, 192, 0.05), transparent 70%);
+    radial-gradient(ellipse 26% 44% at 42% 50%, rgba(236, 222, 192, 0.12), transparent 70%),
+    radial-gradient(ellipse 18% 30% at 60% 36%, rgba(236, 222, 192, 0.08), transparent 70%);
   will-change: transform, opacity;
   animation: mvSmoke 30s linear infinite;
 }
 .mv-smoke i:nth-child(2) {
   left: 4vmax; animation-duration: 38s; animation-delay: -14s;
   background:
-    radial-gradient(ellipse 20% 46% at 50% 50%, rgba(201, 168, 76, 0.06), transparent 70%),
-    radial-gradient(ellipse 30% 22% at 38% 30%, rgba(155, 27, 27, 0.09), transparent 70%);
+    radial-gradient(ellipse 20% 46% at 50% 50%, rgba(201, 168, 76, 0.1), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 38% 30%, rgba(155, 27, 27, 0.14), transparent 70%);
 }
 .mv-smoke i:nth-child(3) {
   left: -30vmax; animation-duration: 46s; animation-delay: -30s;
-  background: radial-gradient(ellipse 34% 40% at 55% 45%, rgba(236, 222, 192, 0.05), transparent 72%);
+  background: radial-gradient(ellipse 34% 40% at 55% 45%, rgba(236, 222, 192, 0.08), transparent 72%);
 }
 .mv-smoke.is-paused i { animation-play-state: paused; }
 @keyframes mvSmoke {
@@ -224,7 +225,7 @@
   .mv-smoke { display: none !important; }
   .mv-pad, .mv-pad.is-open { clip-path: none; transition: none; }
   .mv-belt-layer, .mv-knot-line, .mv-knot-fill, .mv .cintas-path .cinta .cinta-belt { transition: none !important; }
-  .mv-wipe-ready .mv-wipe, .mv-wipe-ready .mv-wipe.mv-inked { clip-path: none; transition: opacity 0.6s ease; }
+  .mv-wipe-ready .mv-wipe, .mv-wipe-ready .mv-wipe.mv-inked { clip-path: none; transition: none; }
   .mv-seal-ready .mv-seal { opacity: 1; }
   .mv-seal-ready .mv-stamped .mv-seal { animation: none; }
   .mv-flow { display: none; }

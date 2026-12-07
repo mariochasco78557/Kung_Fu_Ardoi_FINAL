@@ -129,7 +129,7 @@
             width: size, height: size, padding: 6, renderer: 'svg',
             showCharacter: rm, showOutline: true,
             strokeColor: '#c9a84c', outlineColor: 'rgba(201,168,76,0.16)',
-            strokeAnimationSpeed: 1.3, delayBetweenStrokes: 80,
+            strokeAnimationSpeed: 2, delayBetweenStrokes: 40,
             onLoadCharDataError: () => { failed = true; fallback(cell); }
           });
           return { w, isFailed: () => failed };
@@ -142,7 +142,7 @@
           if (my !== token || k >= ws.length) return;
           const item = ws[k++];
           if (item.isFailed()) { next(); return; }
-          item.w.animateCharacter({ onComplete: () => setTimeout(next, 120) });
+          item.w.animateCharacter({ onComplete: () => setTimeout(next, 90) });
         };
         setTimeout(next, 280);
       }).catch(() => { if (my === token) cells.forEach(fallback); });
@@ -170,8 +170,8 @@
 
     const layers = colors.map((c, i) => {
       const dark = i === last;
-      const stitch = dark ? 'rgba(201,168,76,0.4)' : 'rgba(0,0,0,0.28)';
-      const edge = dark ? ' stroke="#9a7a2e" stroke-width="1"' : '';
+      const stitch = dark ? 'rgba(201,168,76,0.55)' : 'rgba(0,0,0,0.28)';
+      const edge = dark ? ' stroke="#c9a84c" stroke-opacity="0.75" stroke-width="1.2"' : '';
       return '<g class="mv-belt-layer' + (i === 0 ? ' is-on' : '') + '">' +
         '<rect x="8" y="24" width="304" height="18" rx="3" fill="' + c + '"' + edge + '/>' +
         '<path class="mv-belt-stitch" stroke="' + stitch + '" d="M14 28.5 H306 M14 37.5 H306"/></g>';
@@ -211,9 +211,9 @@
       ticking = false;
       const r = list.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Recorrido: desde que la lista entra (80 % de la pantalla) hasta que su final sube al 45 %.
-      const start = vh * 0.8;
-      const end = vh * 0.45;
+      // Recorrido: desde que la lista entra (85 % de la pantalla) hasta que su final sube al 50 %.
+      const start = vh * 0.85;
+      const end = vh * 0.5;
       const total = (r.height + start - end) || 1;
       const p = Math.min(1, Math.max(0, (start - r.top) / total));
       setIndex(Math.min(last, Math.floor(p * items.length * 0.999)));
@@ -370,7 +370,11 @@
       .filter(h => !h.closest('#linaje, #inicio'));
     if (!heads.length) return;
     const pairs = heads.map(h => {
-      h.classList.add('mv-wipe');
+      // El recorte va en un envoltorio interno: el h2 sigue visible para IntersectionObserver.
+      const inner = document.createElement('span');
+      inner.className = 'mv-wipe';
+      while (h.firstChild) inner.appendChild(h.firstChild);
+      h.appendChild(inner);
       let label = h.previousElementSibling;
       if (!label || !label.classList.contains('section-label')) label = null;
       if (label && !label.querySelector('.mv-seal')) {
@@ -381,7 +385,7 @@
         seal.textContent = '洪';
         label.insertBefore(seal, label.firstChild);
       }
-      return { h, label };
+      return { h, inner, label };
     });
     root.classList.add('mv-wipe-ready', 'mv-seal-ready');
     const io = new IntersectionObserver((entries) => {
@@ -390,11 +394,13 @@
         const h = entry.target;
         io.unobserve(h);
         const pair = pairs.find(p => p.h === h);
-        h.classList.add('mv-inked');
-        if (pair && pair.label) pair.label.classList.add('mv-stamped');
-        const finish = () => h.classList.add('mv-done');
+        if (!pair) return;
+        const inner = pair.inner;
+        inner.classList.add('mv-inked');
+        if (pair.label) pair.label.classList.add('mv-stamped');
+        const finish = () => inner.classList.add('mv-done');
         if (reduce()) finish();
-        else { h.addEventListener('transitionend', (e) => { if (e.propertyName === 'clip-path') finish(); }, { once: false }); setTimeout(finish, 1800); }
+        else setTimeout(finish, 1700);
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
     heads.forEach(h => io.observe(h));
