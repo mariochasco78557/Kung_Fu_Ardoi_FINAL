@@ -1,0 +1,236 @@
+/* ================================================================
+   KUNG FU ARDOI · MOVIMIENTO (2026-12)
+   Capa extra de movimiento con estilo Hung Gar. Todo lo que hay aquí
+   depende de clases que pone js/movimiento.js: sin JS no cambia nada.
+   Solo se animan transform, opacity, stroke-dashoffset y clip-path.
+   ================================================================ */
+
+/* ── 1. GLOSARIO: términos como botones y cuaderno de trazos ── */
+.mv-term-btn {
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 4px 10px;
+  width: 100%; min-height: 44px; margin: -8px 0 -4px; padding: 0;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.mv-term-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.mv-term-btn .term-han { transition: opacity 0.3s ease; }
+.mv-term-btn::after {
+  content: '\270E'; /* lápiz */
+  margin-left: auto; align-self: center;
+  font-size: 0.85rem; color: var(--gold); opacity: 0.55;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+@media (hover: hover) {
+  .mv-term-btn:hover::after { opacity: 1; transform: translateX(-2px) rotate(-8deg); }
+  .mv-term-btn:hover .term-name { color: var(--gold-lt); }
+}
+.term.mv-writing .term-han { opacity: 0.35; }
+.term.mv-writing .mv-term-btn::after { opacity: 1; }
+
+.mv-pad {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.5s cubic-bezier(0.6, 0.05, 0.2, 1);
+}
+.mv-pad.is-open { clip-path: inset(0 0 0 0); }
+.mv-pad-cell {
+  position: relative; width: 64px; height: 64px; flex: 0 0 auto;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  background:
+    linear-gradient(rgba(201, 168, 76, 0.07), rgba(201, 168, 76, 0.02)),
+    #0b0b0b;
+}
+/* cuadrícula de caligrafía (米字格) */
+.mv-pad-cell::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), rgba(201, 168, 76, 0.18) calc(50% - 0.5px), rgba(201, 168, 76, 0.18) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(201, 168, 76, 0.18) calc(50% - 0.5px), rgba(201, 168, 76, 0.18) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(45deg, transparent calc(50% - 0.5px), rgba(201, 168, 76, 0.09) calc(50% - 0.5px), rgba(201, 168, 76, 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.5px), rgba(201, 168, 76, 0.09) calc(50% - 0.5px), rgba(201, 168, 76, 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.mv-pad-cell > svg { position: relative; display: block; }
+.mv-pad-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-cjk); font-size: 42px; line-height: 1; color: var(--gold);
+}
+.mv-pad-note { flex: 1 0 100%; font-size: 0.8rem; color: var(--gray-lt); letter-spacing: 0.04em; }
+@media (min-width: 900px) { .mv-pad-cell { width: 72px; height: 72px; } }
+
+/* ── 2. CINTAS: cinturón que cambia de color y se anuda ── */
+.mv-belt { width: 100%; max-width: 380px; margin: -6px 0 18px; }
+.mv-belt svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mv-belt-layer { opacity: 0; transition: opacity 0.55s ease; }
+.mv-belt-layer.is-on { opacity: 1; }
+.mv-belt-stitch { fill: none; stroke-width: 0.8; stroke-dasharray: 3 3; }
+.mv-knot-line {
+  fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.6, 0.05, 0.2, 1);
+}
+.mv-knot-fill { fill: #121212; opacity: 0; transition: opacity 0.5s ease 0.35s; }
+.mv-knot-tail-line { transition-delay: 0.35s; }
+.mv-belt.is-tied .mv-knot-line { stroke-dashoffset: 0; }
+.mv-belt.is-tied .mv-knot-fill { opacity: 1; }
+.mv .cintas-path.visible .cinta.mv-ahead { opacity: 0.45; }
+.mv .cintas-path .cinta .cinta-belt { transition: transform 0.4s ease; }
+.mv .cintas-path .cinta.mv-current .cinta-belt { transform: scale(1.14); }
+.mv .cintas-path .cinta.mv-current .cinta-name { color: var(--gold-lt); }
+@media (min-width: 640px) { .mv-belt { margin: 0 auto 22px; } }
+@media (min-width: 900px) { .mv-belt { margin: 0 0 22px; max-width: 420px; } }
+
+/* ── 3. CINCO ELEMENTOS: rueda que gira, flujo y control ── */
+.mv-wheel .wheel-nodes > g { cursor: pointer; }
+.mv-wheel .wheel-nodes circle { transition: opacity 0.3s ease; }
+.mv-wheel .wheel-nodes .mv-node-ring {
+  fill: none; stroke: var(--gold-lt); stroke-width: 2.2; opacity: 0;
+  transform: scale(0.85); transform-box: fill-box; transform-origin: center;
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+.mv-wheel .wheel-nodes .mv-on .mv-node-ring { opacity: 1; transform: scale(1.12); }
+.mv-wheel .wheel-nodes .mv-on circle:not(.mv-node-ring) { fill: #1f1a0e; }
+.mv-wheel .wheel-nodes .mv-on .w-han { fill: var(--gold-lt); }
+.mv-wheel .wheel-nodes .mv-ctl circle:not(.mv-node-ring) { stroke: #c0282b; stroke-width: 1.8; }
+.mv-wheel .wheel-control line.mv-pulse {
+  stroke: #c0282b; stroke-width: 1.8;
+  animation: mvCtlPulse 2.2s ease-in-out infinite;
+}
+@keyframes mvCtlPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.mv-flow path {
+  fill: none; stroke: #f1dc9a; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 10 200; stroke-dashoffset: 10; opacity: 0;
+}
+.mv-wheel.mv-flow-on .mv-flow path { animation: mvFlow 6s linear infinite; }
+.mv-flow path:nth-child(2) { animation-delay: 1.2s !important; }
+.mv-flow path:nth-child(3) { animation-delay: 2.4s !important; }
+.mv-flow path:nth-child(4) { animation-delay: 3.6s !important; }
+.mv-flow path:nth-child(5) { animation-delay: 4.8s !important; }
+@keyframes mvFlow {
+  0% { stroke-dashoffset: 10; opacity: 0.9; }
+  20% { stroke-dashoffset: -100; opacity: 0.9; }
+  20.01%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+.mv-wheel-caption {
+  min-height: 3em; margin-top: 10px; text-align: center;
+  font-size: 0.95rem; line-height: 1.5; color: var(--white);
+}
+.mv-wheel-caption:empty { min-height: 0; margin: 0; }
+.mv-el-btn {
+  display: inline-flex; align-items: center; min-height: 44px; width: 100%;
+  margin: -10px 0; padding: 0; background: none; border: 0;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mv-el-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.mv .elementos-list > div { position: relative; cursor: pointer; }
+.mv .elementos-list > div::before {
+  content: ''; position: absolute; left: -12px; top: 10px; bottom: 10px; width: 2px;
+  background: var(--gold); transform: scaleY(0); transform-origin: top;
+  transition: transform 0.45s cubic-bezier(0.6, 0.05, 0.2, 1);
+}
+.mv .elementos-list > div.mv-on::before { transform: scaleY(1); }
+.mv .elementos-list > div.mv-on dt { color: var(--gold-lt); }
+.mv .elementos-list > div.mv-ctl-row dt span { color: #c0282b; }
+@media (max-width: 420px) { .mv .elementos-list > div::before { left: -8px; } }
+
+/* ── 4. TÍTULOS: barrido de pincel y sello rojo ── */
+.mv-wipe { display: block; }
+.mv-wipe-ready .mv-wipe {
+  clip-path: polygon(-30% -20%, -14% -20%, -22% 15%, -10% 38%, -24% 62%, -12% 86%, -20% 120%, -30% 120%);
+}
+.mv-wipe-ready .mv-wipe.mv-inked {
+  clip-path: polygon(-30% -20%, 128% -20%, 116% 15%, 132% 38%, 112% 62%, 126% 86%, 114% 120%, -30% 120%);
+  transition: clip-path 1.25s cubic-bezier(0.55, 0.05, 0.25, 1) 0.12s;
+}
+.mv-wipe-ready .mv-wipe.mv-done { clip-path: none; }
+.mv-seal {
+  display: inline-grid; place-items: center; vertical-align: -0.45em;
+  width: 1.9em; height: 1.9em; margin-right: 0.9em;
+  font-family: var(--font-cjk); font-weight: 700; font-size: 1.05em; line-height: 1;
+  letter-spacing: 0; text-indent: 0; color: #f3e6cf;
+  background: var(--red); border-radius: 2px;
+  box-shadow: inset 0 0 0 1.5px rgba(243, 230, 207, 0.55), inset 0 0 0 3px var(--red);
+  transform: rotate(-4deg);
+}
+.mv-seal-ready .mv-seal { opacity: 0; }
+.mv-seal-ready .mv-stamped .mv-seal { animation: mvStamp 0.55s cubic-bezier(0.3, 0.6, 0.35, 1) 0.45s both; }
+@keyframes mvStamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
+  55% { opacity: 1; transform: scale(0.9) rotate(-3deg); }
+  75% { transform: scale(1.05) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+/* ── 5. HORARIOS: hoy y próxima clase ── */
+.mv-badge {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px;
+  padding: 6px 11px 6px 9px;
+  font-family: var(--font-accent); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3;
+  color: #120f06; background: var(--gold);
+}
+.mv-badge-dot { position: relative; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.mv-badge-dot::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--red); opacity: 0;
+}
+.mv-badge.is-live .mv-badge-dot::after { animation: mvPing 1.8s ease-out infinite; }
+.mv-badge.is-past { color: var(--gold-lt); background: transparent; border: 1px solid rgba(201, 168, 76, 0.45); }
+.mv-badge.is-past .mv-badge-dot { background: var(--gray-lt); }
+@keyframes mvPing { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.9); } }
+.horario-card.mv-is-next { border-color: rgba(201, 168, 76, 0.6); }
+.horario-card.mv-is-today:not(.mv-is-next) { border-color: rgba(201, 168, 76, 0.34); }
+
+/* ── 6. HERO: humo de incienso / tinta que se difunde ── */
+.mv-smoke {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity 3s ease;
+}
+.mv-smoke.is-on { opacity: 1; }
+.mv-smoke i {
+  position: absolute; display: block; width: 80vmax; height: 80vmax;
+  left: -18vmax; bottom: -40vmax; border-radius: 50%;
+  background:
+    radial-gradient(ellipse 26% 44% at 42% 50%, rgba(236, 222, 192, 0.12), transparent 70%),
+    radial-gradient(ellipse 18% 30% at 60% 36%, rgba(236, 222, 192, 0.08), transparent 70%);
+  will-change: transform, opacity;
+  animation: mvSmoke 30s linear infinite;
+}
+.mv-smoke i:nth-child(2) {
+  left: 4vmax; animation-duration: 38s; animation-delay: -14s;
+  background:
+    radial-gradient(ellipse 20% 46% at 50% 50%, rgba(201, 168, 76, 0.1), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 38% 30%, rgba(155, 27, 27, 0.14), transparent 70%);
+}
+.mv-smoke i:nth-child(3) {
+  left: -30vmax; animation-duration: 46s; animation-delay: -30s;
+  background: radial-gradient(ellipse 34% 40% at 55% 45%, rgba(236, 222, 192, 0.08), transparent 72%);
+}
+.mv-smoke.is-paused i { animation-play-state: paused; }
+@keyframes mvSmoke {
+  0% { opacity: 0; transform: translate3d(0, 18%, 0) rotate(0deg) scale(0.75); }
+  25% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(9%, -34%, 0) rotate(28deg) scale(1.35); }
+}
+@media (max-width: 899px) {
+  .mv-smoke i { width: 120vmax; height: 120vmax; left: -55vmax; bottom: -70vmax; }
+  .mv-smoke i:nth-child(2) { left: -30vmax; }
+  .mv-smoke i:nth-child(3) { display: none; }
+}
+
+/* ── MOVIMIENTO REDUCIDO: estados al instante, nada oculto ── */
+@media (prefers-reduced-motion: reduce) {
+  .mv-smoke { display: none !important; }
+  .mv-pad, .mv-pad.is-open { clip-path: none; transition: none; }
+  .mv-belt-layer, .mv-knot-line, .mv-knot-fill, .mv .cintas-path .cinta .cinta-belt { transition: none !important; }
+  .mv-wipe-ready .mv-wipe, .mv-wipe-ready .mv-wipe.mv-inked { clip-path: none; transition: none; }
+  .mv-seal-ready .mv-seal { opacity: 1; }
+  .mv-seal-ready .mv-stamped .mv-seal { animation: none; }
+  .mv-flow { display: none; }
+  .mv-wheel .wheel-control line.mv-pulse { animation: none; opacity: 1; }
+  .mv-wheel .wheel-nodes .mv-node-ring { transition: none; }
+  .mv-badge.is-live .mv-badge-dot::after { animation: none; }
+  .mv .elementos-list > div::before, .mv-term-btn::after, .mv-term-btn .term-han { transition: none; }
+}
