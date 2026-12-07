@@ -446,3 +446,15 @@ p { text-wrap: pretty; }
   .footer-legal a { padding: 12px 0; }
   .hero-kanji { right: 0; }
 }
+@media (max-width: 900px) {
+  /* En móvil los revelados laterales suben en vertical: evitan desbordamiento horizontal */
+  .reveal-left, .reveal-right { transform: translateY(24px); }
+  .reveal-left.visible, .reveal-right.visible { transform: none; }
+}
+@media (max-width: 640px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .actividades-grid p { font-size: 1rem !important; } /* el HTML trae estilo en línea a 0.85rem */
+}
