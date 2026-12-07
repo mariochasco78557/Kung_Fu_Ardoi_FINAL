@@ -17,6 +17,8 @@
   const loaded = new Promise((resolve) => {
     if (window.__ardoiLoaded) resolve();
     else document.addEventListener('ardoi:loaded', resolve, { once: true });
+    // Si el loader no avisa nunca (error de otro script), no esperar eternamente.
+    setTimeout(resolve, 7000);
   });
   loaded.then(() => { if (ink) ink.classList.add('is-in'); });
   if (reduce) return; // estado estático: lo resuelve el CSS
@@ -33,14 +35,18 @@
 
   let started = false;
   let settled = false;
+  let holders = [];
 
   function stamp() {
     box.classList.add('is-sealed', 'is-stamping');
   }
 
+  // Camino estático: caracteres de texto con fundido y sello. También rescata la
+  // animación si se queda a medias (pestaña en segundo plano: rAF pausado, error del lector).
   function showStatic() {
     if (settled) return;
     settled = true;
+    holders.forEach((h) => { h.style.display = 'none'; });
     box.classList.add('hz-static');
     box.classList.remove('hz-on');
     setTimeout(stamp, 700);
@@ -99,6 +105,7 @@
       const holder = document.createElement('span');
       holder.className = 'hz-ink';
       cell.appendChild(holder);
+      holders.push(holder);
       return HW.create(holder, chars[k], {
         width: size, height: size, padding: 0,
         renderer: 'svg',
@@ -121,6 +128,8 @@
       writers[k++].animateCharacter({ onComplete: () => setTimeout(next, CHAR_GAP) });
     };
     next();
+    // Red de seguridad por reloj (no depende de rAF): si a los TOTAL_MS + 4 s no ha terminado, caracteres estáticos y sello.
+    setTimeout(showStatic, TOTAL_MS + 4000);
 
     // Mantener el tamaño si cambia la ventana (giro del móvil, barra del navegador)
     let t = 0;
