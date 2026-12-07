@@ -5,31 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO -->
-  <title>Club Deportivo Kung Fu Ardoi — Zizur Mayor, Navarra</title>
-  <meta name="description" content="Club Deportivo Kung Fu Ardoi. Wushu deportivo, Taolu y Sanda en Zizur Mayor, Navarra. Más que un arte marcial: una forma de vida. Disciplina, respeto y superación." />
-  <meta name="keywords" content="Kung Fu, Wushu, Ardoi, Zizur Mayor, Navarra, Taolu, Sanda, artes marciales, club deportivo, Juan Cruz Izura" />
+  <title>Club Deportivo Kung Fu Ardoi · Kung Fu y Wushu en Zizur Mayor, Navarra</title>
+  <meta name="description" content="Club Deportivo Kung Fu Ardoi en Zizur Mayor (Navarra). Kung Fu tradicional Hung Gar, Wushu, Taolu, Sanda y Tai Chi con el Shifu Juan Cruz Izura. Horarios, linaje, formas, tarifas y contacto." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="CD Kung Fu Ardoi" />
+  <link rel="canonical" href="https://kungfu-ardoi.vercel.app/" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph / Twitter -->
   <meta property="og:type"        content="website" />
-  <meta property="og:title"       content="Club Deportivo Kung Fu Ardoi — Disciplina. Respeto. Superación." />
-  <meta property="og:description" content="El club de Wushu y Kung Fu de referencia en Navarra. Tradición, competición y excelencia marcial en Zizur Mayor." />
-  <meta property="og:url"         content="https://www.kungfuardoi.com" />
+  <meta property="og:locale"      content="es_ES" />
+  <meta property="og:title"       content="Club Deportivo Kung Fu Ardoi · Disciplina. Respeto. Superación." />
+  <meta property="og:description" content="Kung Fu tradicional Hung Gar y Wushu en Zizur Mayor, Navarra. Tradición, competición y escuela para todas las edades." />
+  <meta property="og:url"         content="https://kungfu-ardoi.vercel.app/" />
   <meta property="og:site_name"   content="CD Kung Fu Ardoi" />
-  <meta property="og:image"       content="https://www.kungfuardoi.com/assets/images/logo.jpeg" />
+  <meta property="og:image"       content="https://kungfu-ardoi.vercel.app/assets/images/og-kungfu-ardoi.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"   content="Practicante de Kung Fu en posición baja en una sala tradicional" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="Club Deportivo Kung Fu Ardoi" />
+  <meta name="twitter:description" content="Kung Fu tradicional Hung Gar y Wushu en Zizur Mayor, Navarra." />
+  <meta name="twitter:image"      content="https://kungfu-ardoi.vercel.app/assets/images/og-kungfu-ardoi.jpg" />
 
-  <!-- Fuentes premium -->
+  <!-- Datos estructurados (solo datos ya publicados en la web) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsClub",
+    "name": "Club Deportivo Kung Fu Ardoi",
+    "alternateName": "CD Kung Fu Ardoi",
+    "url": "https://kungfu-ardoi.vercel.app/",
+    "logo": "https://kungfu-ardoi.vercel.app/assets/icons/icon-512.png",
+    "image": "https://kungfu-ardoi.vercel.app/assets/images/og-kungfu-ardoi.jpg",
+    "description": "Club deportivo federado de artes marciales chinas: Kung Fu tradicional Hung Gar, Wushu, Taolu, Sanda y Tai Chi.",
+    "sport": ["Kung Fu", "Wushu", "Sanda", "Tai Chi"],
+    "email": "kungfuardoi@gmail.com",
+    "telephone": "+34 671 988 818",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Zizur Mayor",
+      "addressRegion": "Navarra",
+      "addressCountry": "ES"
+    },
+    "sameAs": ["https://www.instagram.com/cd_kungfu_ardoi"]
+  }
+  </script>
+
+  <!-- Fuentes: Cinzel (títulos) + Inter (texto); Noto Serif TC solo con los caracteres chinos usados -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@200;300;400;500&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap&text=CJKTEXT" rel="stylesheet" />
 
   <!-- Iconos -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Estilos -->
-  <link rel="preload" as="image" href="assets/images/hero-hung-gar-bg.jpg" />
-  <link rel="stylesheet" href="css/styles.css?v=hero-cover" />
+  <link rel="preload" as="image" href="assets/images/hero-hung-gar-bg.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=premium-2026-12" />
+  <link rel="stylesheet" href="css/premium.css?v=premium-2026-12" />
 
   <!-- Netlify Identity (para CMS admin flotante) -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
@@ -47,7 +81,7 @@
 <!-- ══════════════════════════════════════
      LOADER
 ══════════════════════════════════════ -->
-<div id="page-loader">
+<div id="page-loader" role="presentation" title="Toca para entrar">
   <div class="loader-mark" aria-hidden="true">洪家拳</div>
   <div class="loader-subtitle">C.D. Kung Fu Ardoi</div>
   <div class="loader-content" aria-hidden="true">
@@ -58,17 +92,13 @@
   </div>
 </div>
 
-<!-- Cursor personalizado -->
-<div class="cursor"></div>
-<div class="cursor-ring"></div>
-
 <!-- ══════════════════════════════════════
      NAVEGACIÓN
 ══════════════════════════════════════ -->
 <nav id="navbar" role="navigation" aria-label="Navegación principal">
   <div class="nav-inner">
     <!-- Logo -->
-    <a href="#inicio" class="nav-logo" aria-label="Inicio — Club Deportivo Kung Fu Ardoi">
+    <a href="#inicio" class="nav-logo" aria-label="Inicio, Club Deportivo Kung Fu Ardoi">
       <img class="nav-logo-icon" src="assets/icons/icon-192.png" alt="" aria-hidden="true" />
       <div class="nav-logo-text">
         <span class="club-name">Kung Fu Ardoi</span>
@@ -78,14 +108,14 @@
 
     <!-- Links escritorio -->
     <ul class="nav-links" role="list">
-      <li><a href="#porque">Por qué</a></li>
       <li><a href="#club">El Club</a></li>
       <li><a href="#shifu">Shifu</a></li>
-      <li><a href="#disciplinas">Disciplinas</a></li>
+      <li><a href="#linaje">Linaje</a></li>
+      <li><a href="#formas">Formas</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
       <li><a href="#horarios">Horarios</a></li>
       <li><a href="#campeonatos">Logros</a></li>
       <li><a href="#galeria">Galería</a></li>
-      <li><a href="#filosofia">Filosofía</a></li>
     </ul>
 
     <a href="#contacto" class="nav-cta">Únete</a>
@@ -100,19 +130,34 @@
 </nav>
 
 <!-- Menú móvil -->
-<div class="nav-mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+<div class="nav-mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú de navegación" data-lenis-prevent>
   <button class="nav-close" id="mobile-nav-close" aria-label="Cerrar menú">✕</button>
-  <a href="#porque">Por qué Kung Fu</a>
-  <a href="#club">Nuestro Club</a>
-  <a href="#shifu">Nuestro Shifu</a>
-  <a href="#disciplinas">Disciplinas</a>
-  <a href="#horarios">Horarios</a>
-  <a href="#campeonatos">Campeonatos</a>
-  <a href="#equipo">Equipo</a>
-  <a href="#galeria">Galería</a>
-  <a href="#filosofia">Filosofía</a>
-  <a href="#actividades">Actividades</a>
-  <a href="#contacto">Contacto</a>
+  <div class="nav-mobile-group">
+    <span class="nav-mobile-title">El club</span>
+    <a href="#porque">Por qué Kung Fu</a>
+    <a href="#club">Nuestro club</a>
+    <a href="#shifu">Nuestro Shifu</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#campeonatos">Campeonatos</a>
+    <a href="#filosofia">Filosofía</a>
+  </div>
+  <div class="nav-mobile-group">
+    <span class="nav-mobile-title">Hung Gar <span lang="zh-Hant">洪家拳</span></span>
+    <a href="#linaje">Linaje</a>
+    <a href="#formas">Las formas</a>
+    <a href="#conceptos">Conceptos</a>
+    <a href="#glosario">Glosario</a>
+    <a href="#cintas">Cintas</a>
+  </div>
+  <div class="nav-mobile-group">
+    <span class="nav-mobile-title">Entrena</span>
+    <a href="#disciplinas">Disciplinas</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#tarifas">Tarifas</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#galeria">Galería</a>
+  </div>
+  <a href="#contacto" class="nav-mobile-cta">Contacto</a>
 </div>
 
 <!-- ══════════════════════════════════════
@@ -127,13 +172,13 @@
     </div>
 
     <!-- Kanji decorativo -->
-    <div class="hero-kanji" aria-hidden="true">武</div>
+    <div class="hero-kanji" aria-hidden="true">洪家拳</div>
 
     <!-- Contenido -->
     <div class="hero-content">
       <div class="hero-eyebrow">
         <div class="hero-eyebrow-line"></div>
-        <span class="hero-eyebrow-text">Zizur Mayor · Navarra · Fundado con honor</span>
+        <span class="hero-eyebrow-text"><span lang="zh-Hant" class="cjk">洪家拳</span> · Zizur Mayor · Navarra</span>
       </div>
 
       <div class="hero-title">
@@ -180,12 +225,6 @@
         <span class="hero-stat-label">DAN Wushu</span>
       </div>
     </div>
-
-    <!-- Scroll cue -->
-    <div class="hero-scroll" aria-hidden="true">
-      <span class="hero-scroll-text">Descubrir</span>
-      <div class="hero-scroll-line"></div>
-    </div>
   </div>
 </section>
 
@@ -220,13 +259,18 @@
       <div class="porque-visual reveal-left">
         <div class="porque-frame">
           <div class="porque-frame-inner">
-            <img
-              class="porque-frame-img"
-              src="assets/images/porque-hung-gar.jpg"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/webp" srcset="assets/images/porque-hung-gar-600.webp 600w, assets/images/porque-hung-gar.webp 1086w" sizes="(max-width: 1100px) 92vw, 560px" />
+              <img
+                class="porque-frame-img"
+                src="assets/images/porque-hung-gar.jpg"
+                width="1086" height="1448"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <div class="porque-symbol" aria-hidden="true">洪家拳</div>
           </div>
         </div>
@@ -264,22 +308,18 @@
         <!-- Pilares -->
         <div class="porque-pillars">
           <div class="pillar-card reveal delay-1">
-            <span class="pillar-number">01</span>
             <div class="pillar-title">Cuerpo y mente</div>
             <p class="pillar-text">Coordinación, fuerza y flexibilidad en armonía con la concentración mental.</p>
           </div>
           <div class="pillar-card reveal delay-2">
-            <span class="pillar-number">02</span>
             <div class="pillar-title">Confianza</div>
             <p class="pillar-text">Construyes seguridad real a través del esfuerzo diario y los logros progresivos.</p>
           </div>
           <div class="pillar-card reveal delay-3">
-            <span class="pillar-number">03</span>
             <div class="pillar-title">Tradición viva</div>
             <p class="pillar-text">Miles de años de sabiduría marcial china, adaptada al deportista moderno.</p>
           </div>
           <div class="pillar-card reveal delay-4">
-            <span class="pillar-number">04</span>
             <div class="pillar-title">Comunidad</div>
             <p class="pillar-text">Un grupo humano donde el respeto y el compañerismo son la base de todo.</p>
           </div>
@@ -357,12 +397,17 @@
         <div class="shifu-portrait-border" aria-hidden="true"></div>
         <div class="shifu-portrait-frame">
           <div class="shifu-portrait-frame-inner">
-            <img
-              class="shifu-portrait-img"
-              src="assets/images/shifu-juan-cruz.jpg"
-              alt="Juan Cruz Izura, maestro Shifu de C.D. Kung Fu Ardoi"
-              loading="lazy"
-            />
+            <picture>
+              <source type="image/webp" srcset="assets/images/shifu-juan-cruz-600.webp 600w, assets/images/shifu-juan-cruz.webp 1023w" sizes="(max-width: 1100px) 92vw, 520px" />
+              <img
+                class="shifu-portrait-img"
+                src="assets/images/shifu-juan-cruz.jpg"
+                width="1023" height="1537"
+                alt="Juan Cruz Izura, maestro Shifu de C.D. Kung Fu Ardoi"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div class="shifu-portrait-label">
             <span class="shifu-portrait-name">Juan Cruz Izura</span>
@@ -407,15 +452,15 @@
         <div class="shifu-achievements">
           <div class="shifu-ach reveal delay-1">
             <div class="shifu-ach-icon"><i class="fas fa-medal" aria-hidden="true"></i></div>
-            <div class="shifu-ach-text">Medalla de Plata al Mérito Deportivo — Gobierno de Navarra</div>
+            <div class="shifu-ach-text">Medalla de Plata al Mérito Deportivo · Gobierno de Navarra</div>
           </div>
           <div class="shifu-ach reveal delay-2">
             <div class="shifu-ach-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
-            <div class="shifu-ach-text">Medalla al Mérito Deportivo — Consejo Superior de Deportes</div>
+            <div class="shifu-ach-text">Medalla al Mérito Deportivo · Consejo Superior de Deportes</div>
           </div>
           <div class="shifu-ach reveal delay-3">
             <div class="shifu-ach-icon"><i class="fas fa-crown" aria-hidden="true"></i></div>
-            <div class="shifu-ach-text">Mejor Entrenador Masculino 2025 — Ayuntamiento de Zizur Mayor</div>
+            <div class="shifu-ach-text">Mejor Entrenador Masculino 2025 · Ayuntamiento de Zizur Mayor</div>
           </div>
           <div class="shifu-ach reveal delay-4">
             <div class="shifu-ach-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
@@ -449,7 +494,6 @@
       <!-- Kung Fu / Wushu -->
       <div class="disciplina-card featured reveal delay-1">
         <div class="disciplina-bg-text" aria-hidden="true">武</div>
-        <span class="disciplina-number">01 / 04</span>
         <h3>Kung Fu / Wushu</h3>
         <span class="disciplina-sub">Arte marcial deportivo</span>
         <p>
@@ -467,7 +511,6 @@
       <!-- Taolu -->
       <div class="disciplina-card reveal delay-2">
         <div class="disciplina-bg-text" aria-hidden="true">拳</div>
-        <span class="disciplina-number">02 / 04</span>
         <h3>Taolu</h3>
         <span class="disciplina-sub">Formas y coreografías</span>
         <p>
@@ -485,7 +528,6 @@
       <!-- Sanda -->
       <div class="disciplina-card reveal delay-1">
         <div class="disciplina-bg-text" aria-hidden="true">搏</div>
-        <span class="disciplina-number">03 / 04</span>
         <h3>Sanda</h3>
         <span class="disciplina-sub">Combate deportivo reglamentado</span>
         <p>
@@ -503,7 +545,6 @@
       <!-- Preparación Física -->
       <div class="disciplina-card reveal delay-2">
         <div class="disciplina-bg-text" aria-hidden="true">力</div>
-        <span class="disciplina-number">04 / 04</span>
         <h3>Preparación Física</h3>
         <span class="disciplina-sub">Rendimiento y salud</span>
         <p>
@@ -543,17 +584,17 @@
     <!-- Medallas animadas -->
     <div class="medals-showcase" role="region" aria-label="Medallero del VII Torneo Wushu Ardoi">
       <div class="medal-block gold-medal reveal delay-1">
-        <span class="medal-symbol" aria-hidden="true">🥇</span>
+        <span class="medal-symbol" aria-hidden="true"><i class="fas fa-medal"></i></span>
         <span class="medal-number" id="gold-count" data-counter data-target="13">0</span>
         <span class="medal-label">Medallas de Oro</span>
       </div>
       <div class="medal-block silver-medal reveal delay-2">
-        <span class="medal-symbol" aria-hidden="true">🥈</span>
+        <span class="medal-symbol" aria-hidden="true"><i class="fas fa-medal"></i></span>
         <span class="medal-number" id="silver-count" data-counter data-target="2">0</span>
         <span class="medal-label">Medallas de Plata</span>
       </div>
       <div class="medal-block bronze-medal reveal delay-3">
-        <span class="medal-symbol" aria-hidden="true">🥉</span>
+        <span class="medal-symbol" aria-hidden="true"><i class="fas fa-medal"></i></span>
         <span class="medal-number" id="bronze-count" data-counter data-target="8">0</span>
         <span class="medal-label">Medallas de Bronce</span>
       </div>
@@ -599,7 +640,7 @@
 
     <div class="equipo-categories">
       <div class="equipo-cat reveal delay-1">
-        <span class="equipo-cat-icon" aria-hidden="true">🌱</span>
+        <span class="equipo-cat-icon" aria-hidden="true"><i class="fas fa-seedling"></i></span>
         <span class="equipo-cat-title">Escuela Base</span>
         <p class="equipo-cat-desc">
           Iniciación al Kung Fu a través del juego, la coordinación y los valores marciales.
@@ -607,7 +648,7 @@
         </p>
       </div>
       <div class="equipo-cat reveal delay-2">
-        <span class="equipo-cat-icon" aria-hidden="true">⚡</span>
+        <span class="equipo-cat-icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
         <span class="equipo-cat-title">Juvenil</span>
         <p class="equipo-cat-desc">
           Perfeccionamiento técnico y físico para jóvenes deportistas en pleno
@@ -615,7 +656,7 @@
         </p>
       </div>
       <div class="equipo-cat reveal delay-3">
-        <span class="equipo-cat-icon" aria-hidden="true">🔥</span>
+        <span class="equipo-cat-icon" aria-hidden="true"><i class="fas fa-fire"></i></span>
         <span class="equipo-cat-title">Adultos</span>
         <p class="equipo-cat-desc">
           Práctica recreativa, formativa o de competición. Sin importar la edad,
@@ -623,7 +664,7 @@
         </p>
       </div>
       <div class="equipo-cat reveal delay-4">
-        <span class="equipo-cat-icon" aria-hidden="true">🏆</span>
+        <span class="equipo-cat-icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
         <span class="equipo-cat-title">Equipo de Competición</span>
         <p class="equipo-cat-desc">
           Deportistas que participan en campeonatos oficiales autonómicos y nacionales.
@@ -700,7 +741,7 @@
           <span class="horario-day">Martes · Jueves</span>
           <span class="horario-time">19:00 – 20:30</span>
         </div>
-        <h3>Kung Fu tradicional — formas y mano vacía</h3>
+        <h3>Kung Fu tradicional: formas y mano vacía</h3>
         <p>
           Base técnica, trabajo corporal y concentración para construir una práctica
           sólida desde las formas, la coordinación y el movimiento consciente.
@@ -720,7 +761,7 @@
           <span class="horario-day">Martes · Jueves</span>
           <span class="horario-time">20:30 – 21:30</span>
         </div>
-        <h3>Tai Chi — equilibrio y energía interna</h3>
+        <h3>Tai Chi: equilibrio y energía interna</h3>
         <p>
           Respiración, salud, equilibrio y calma mental a través de un movimiento
           consciente, suave y profundo.
@@ -911,27 +952,27 @@
       <!-- Los 5 pilares filosóficos -->
       <div class="filosofia-pillars" role="list">
         <div class="fil-pillar reveal delay-1" role="listitem">
-          <span class="fil-pillar-icon" aria-hidden="true">⚖️</span>
+          <span class="fil-pillar-icon" aria-hidden="true"><i class="fas fa-scale-balanced"></i></span>
           <span class="fil-pillar-name">Autodominio</span>
           <p class="fil-pillar-desc">Antes de dominar a otro, domínate a ti mismo.</p>
         </div>
         <div class="fil-pillar reveal delay-2" role="listitem">
-          <span class="fil-pillar-icon" aria-hidden="true">☯️</span>
+          <span class="fil-pillar-icon" aria-hidden="true"><i class="fas fa-yin-yang"></i></span>
           <span class="fil-pillar-name">Equilibrio</span>
           <p class="fil-pillar-desc">Yin y Yang. Fuerza y suavidad en armonía.</p>
         </div>
         <div class="fil-pillar reveal delay-3" role="listitem">
-          <span class="fil-pillar-icon" aria-hidden="true">🔥</span>
+          <span class="fil-pillar-icon" aria-hidden="true"><i class="fas fa-fire-flame-curved"></i></span>
           <span class="fil-pillar-name">Disciplina</span>
           <p class="fil-pillar-desc">El progreso viene del entrenamiento diario y la paciencia.</p>
         </div>
         <div class="fil-pillar reveal delay-4" role="listitem">
-          <span class="fil-pillar-icon" aria-hidden="true">🙏</span>
+          <span class="fil-pillar-icon" aria-hidden="true"><i class="fas fa-hands-praying"></i></span>
           <span class="fil-pillar-name">Respeto</span>
           <p class="fil-pillar-desc">Al maestro, a los compañeros, al arte y a uno mismo.</p>
         </div>
         <div class="fil-pillar reveal delay-4" role="listitem">
-          <span class="fil-pillar-icon" aria-hidden="true">🕊️</span>
+          <span class="fil-pillar-icon" aria-hidden="true"><i class="fas fa-dove"></i></span>
           <span class="fil-pillar-name">No violencia</span>
           <p class="fil-pillar-desc">La mejor victoria es no tener que luchar.</p>
         </div>
@@ -980,7 +1021,7 @@
           </li>
           <li class="actividad-item">
             <div class="actividad-icon" aria-hidden="true"><i class="fas fa-door-open"></i></div>
-            <span class="actividad-text">Jornada de puertas abiertas — ven y prueba</span>
+            <span class="actividad-text">Jornada de puertas abiertas: ven y prueba</span>
           </li>
           <li class="actividad-item">
             <div class="actividad-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
@@ -1289,7 +1330,7 @@
 
       <!-- Marca -->
       <div class="footer-brand">
-        <a href="#inicio" class="footer-brand-logo" aria-label="Inicio — Club Deportivo Kung Fu Ardoi">
+        <a href="#inicio" class="footer-brand-logo" aria-label="Inicio, Club Deportivo Kung Fu Ardoi">
           <img class="footer-brand-icon" src="assets/icons/icon-192.png" alt="" aria-hidden="true" />
           <div>
             <span style="font-family:var(--font-head);font-size:0.9rem;color:var(--white);letter-spacing:0.1em;display:block;">Kung Fu Ardoi</span>
