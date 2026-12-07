@@ -105,8 +105,9 @@
      aunque estuvieran fuera de pantalla. */
   if ('IntersectionObserver' in window) {
     const offObs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
-    });
+      // ratio > 0: si solo toca el borde de la ventana (p. ej. justo bajo el hero) cuenta como fuera
+      entries.forEach((e) => e.target.classList.toggle('is-offscreen', !(e.isIntersecting && e.intersectionRatio > 0)));
+    }, { threshold: [0, 0.01] });
     document.querySelectorAll('.marquee-band, #horarios').forEach((el) => offObs.observe(el));
   }
 
