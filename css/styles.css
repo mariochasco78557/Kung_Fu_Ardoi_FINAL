@@ -726,7 +726,7 @@ p {
   font-size: 28rem;
   color: transparent;
   -webkit-text-stroke: 1px rgba(201,168,76,0.04);
-  font-family: serif;
+  font-family: var(--font-cjk);
   pointer-events: none;
   user-select: none;
 }
@@ -968,7 +968,7 @@ p {
   font-size: 32rem;
   color: transparent;
   -webkit-text-stroke: 1px rgba(201,168,76,0.03);
-  font-family: serif;
+  font-family: var(--font-cjk);
   pointer-events: none;
 }
 
@@ -1915,7 +1915,7 @@ p {
   font-size: clamp(200px, 30vw, 480px);
   color: transparent;
   -webkit-text-stroke: 1px rgba(201,168,76,0.05);
-  font-family: serif;
+  font-family: var(--font-cjk);
   pointer-events: none;
   user-select: none;
 }
