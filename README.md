@@ -29,7 +29,7 @@ Pagina web Hung gar/
 | 1 | **Hero** | `#inicio` | Portada cinematográfica con animaciones |
 | 2 | **Por qué Kung Fu** | `#porque` | Filosofía y pilares motivacionales |
 | 3 | **Nuestro Club** | `#club` | CD Kung Fu Ardoi — misión y valores |
-| 4 | **Nuestro Shifu** | `#shifu` | Juan Cruz Izura — perfil y logros |
+| 4 | **Nuestro Sifu** | `#shifu` | Juan Cruz Izura — perfil y logros |
 | 5 | **Disciplinas** | `#disciplinas` | Wushu, Taolu, Sanda, Preparación Física |
 | 5b | **Linaje** | `#linaje` | Historia y línea Wong Fei Hung → Gam Bok Yin (línea dorada con scroll) |
 | 5c | **Las formas** | `#formas` | Momento principal: los cuatro pilares de mano vacía (escenario fijado en escritorio, tarjetas deslizables en móvil) |
@@ -59,7 +59,7 @@ Pagina web Hung gar/
 
 ## Primeros pasos tras la entrega
 
-### 1. Añadir foto del Shifu ⭐ (prioritario)
+### 1. Añadir foto del Sifu ⭐ (prioritario)
 Coloca la foto de Juan Cruz Izura en `assets/images/shifu.jpg` y actualiza la sección `#shifu` del HTML.
 
 ### 2. Añadir fotos a la galería

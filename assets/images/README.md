@@ -4,13 +4,13 @@ Coloca aquí las imágenes del club para completar el sitio web.
 
 ## Imágenes recomendadas
 
-### Foto del Shifu (PRIORITARIA)
+### Foto del Sifu (PRIORITARIA)
 - **Nombre de archivo:** `shifu.jpg`
 - **Tamaño recomendado:** 800×1067px (ratio 3:4, vertical)
 - **Descripción:** Foto profesional de Juan Cruz Izura
 - **Uso en HTML:** Reemplazar el bloque del retrato en la sección `#shifu` por:
   ```html
-  <img src="assets/images/shifu.jpg" alt="Juan Cruz Izura — Shifu, 5º DAN Wushu" 
+  <img src="assets/images/shifu.jpg" alt="Juan Cruz Izura — Sifu, 5º DAN Wushu" 
        style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
   ```
 
@@ -68,7 +68,7 @@ Sustituir en `index.html` cada bloque `.galeria-placeholder` por:
 ## Tamaños recomendados
 | Sección | Dimensiones | Notas |
 |---|---|---|
-| Shifu retrato | 800×1067 | Ratio 3:4 vertical |
+| Sifu retrato | 800×1067 | Ratio 3:4 vertical |
 | Galería grande | 800×600 | Ratio 4:3 |
 | Galería pequeña | 600×500 | Ratio 6:5 |
 | Logo | 200×200 | Fondo transparente |
