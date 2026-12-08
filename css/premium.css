@@ -529,7 +529,8 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   text-transform: uppercase; color: var(--gold); margin: 32px 0 14px;
 }
 .shifu-estilos { margin-top: 36px; }
-.shifu-estilos .shifu-sub { margin-top: 0; }
+.shifu-estilos .shifu-sub:first-child { margin-top: 0; }
+.shifu-estilos .estilos-list + .shifu-sub { margin-top: 40px; }
 .estilos-list {
   list-style: none; margin: 18px 0 0; padding: 0;
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
