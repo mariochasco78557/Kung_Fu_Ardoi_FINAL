@@ -2891,3 +2891,8 @@ p {
 @media (max-width: 900px) {
   .galeria-item--featured { grid-column: span 6; grid-row: span 2; }
 }
+
+/* Móvil estrecho: botones con menos aire lateral y espaciado para que la etiqueta quepa en una línea */
+@media (max-width: 480px) {
+  .btn { padding-left: 24px; padding-right: 24px; letter-spacing: 0.14em; justify-content: center; text-align: center; }
+}
