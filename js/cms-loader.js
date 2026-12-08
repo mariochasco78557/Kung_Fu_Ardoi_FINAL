@@ -241,9 +241,10 @@ function buildGaleriaFilters(sections) {
   });
 }
 
-/* Paginación: 12 fotos visibles, "Ver más fotos" añade 12. El lightbox sigue
-   navegando por TODAS las fotos del filtro activo (no depende de la paginación). */
-const GALERIA_PAGE = 12;
+/* Sin paginación: "Todo" y cada álbum muestran todas sus fotos (las imágenes
+   llevan loading="lazy", así que solo se descargan al acercarse). El botón
+   "Ver más fotos" queda oculto mientras GALERIA_PAGE sea Infinity. */
+const GALERIA_PAGE = Infinity;
 let galeriaShown = GALERIA_PAGE;
 
 function applyGaleriaPaging() {
