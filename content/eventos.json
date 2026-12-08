@@ -1,14 +1,14 @@
 {
   "items": [
     {
-      "titulo": "Jornada de Puertas Abiertas",
+      "titulo": "Jornada de puertas abiertas",
       "fecha": "Pregúntanos la próxima",
       "tipo": "puertas-abiertas",
       "descripcion": "Ven a conocer el club, prueba una clase gratuita y descubre el Wushu. Abierto a todos sin importar la edad.",
       "activo": true
     },
     {
-      "titulo": "Sábados de Perfeccionamiento Técnico",
+      "titulo": "Sábados de perfeccionamiento técnico",
       "fecha": "Todos los sábados",
       "tipo": "curso",
       "descripcion": "Sesiones especiales de perfeccionamiento para deportistas avanzados. Trabajo de formas y combate.",

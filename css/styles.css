@@ -1562,6 +1562,12 @@ p {
   max-width: 520px;
 }
 
+/* El botón no se encoge junto al texto: si lo hace, .btn (overflow: hidden) corta la palabra */
+.horarios-cta .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 /* ── SECCIÓN: GALERÍA ── */
 #galeria {
   padding: var(--section-pad);
