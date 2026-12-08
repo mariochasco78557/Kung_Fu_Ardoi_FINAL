@@ -261,3 +261,25 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('%c⚡ KUNG FU ARDOI — Disciplina. Respeto. Superación.',
     'color: #c9a84c; font-size: 14px; font-weight: bold; font-family: serif;');
 });
+
+/* ── PROGRESO DE LECTURA DEL SIFU (solo escritorio, sin reduced-motion) ── */
+(function initShifuProgress() {
+  const content = document.querySelector('.shifu-content');
+  const bar = document.querySelector('.shifu-progress');
+  if (!content || !bar) return;
+  const mq = window.matchMedia('(min-width: 1101px)');
+  const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (!mq.matches || rm.matches) return;
+    const r = content.getBoundingClientRect();
+    const start = window.innerHeight * 0.35;
+    const p = Math.min(1, Math.max(0, (start - r.top) / Math.max(1, r.height - window.innerHeight * 0.3)));
+    bar.style.setProperty('--shifu-progress', p.toFixed(3));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
