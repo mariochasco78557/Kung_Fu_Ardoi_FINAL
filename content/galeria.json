@@ -144,7 +144,7 @@
       "titulo": "Curso Defensa Personal",
       "slug": "curso-defensa-personal",
       "categoria": "eventos",
-      "descripcion": "14 fotos",
+      "descripcion": "12 fotos",
       "items": [
         {
           "titulo": "Curso Defensa Personal",
@@ -184,12 +184,6 @@
         },
         {
           "titulo": "Curso Defensa Personal",
-          "imagen": "assets/images/galeria/curso-defensa-personal/curso-defensa-personal-007.webp",
-          "descripcion": "Curso Defensa Personal",
-          "destacada": false
-        },
-        {
-          "titulo": "Curso Defensa Personal",
           "imagen": "assets/images/galeria/curso-defensa-personal/curso-defensa-personal-008.webp",
           "descripcion": "Curso Defensa Personal",
           "destacada": false
@@ -223,12 +217,6 @@
           "imagen": "assets/images/galeria/curso-defensa-personal/curso-defensa-personal-013.webp",
           "descripcion": "Curso Defensa Personal",
           "destacada": false
-        },
-        {
-          "titulo": "Curso Defensa Personal",
-          "imagen": "assets/images/galeria/curso-defensa-personal/curso-defensa-personal-014.webp",
-          "descripcion": "Curso Defensa Personal",
-          "destacada": false
         }
       ]
     },
@@ -236,7 +224,7 @@
       "titulo": "Entrenamiento",
       "slug": "entrenamiento",
       "categoria": "entrenamiento",
-      "descripcion": "23 fotos",
+      "descripcion": "11 fotos",
       "items": [
         {
           "titulo": "Entrenamiento",
@@ -252,55 +240,7 @@
         },
         {
           "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-003.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
           "imagen": "assets/images/galeria/entrenamiento/entrenamiento-004.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-005.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-006.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-007.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-008.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-009.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-010.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-011.webp",
           "descripcion": "Entrenamiento",
           "destacada": false
         },
@@ -312,37 +252,13 @@
         },
         {
           "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-013.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-014.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
           "imagen": "assets/images/galeria/entrenamiento/entrenamiento-015.webp",
           "descripcion": "Entrenamiento",
           "destacada": false
         },
         {
           "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-016.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
           "imagen": "assets/images/galeria/entrenamiento/entrenamiento-017.webp",
-          "descripcion": "Entrenamiento",
-          "destacada": false
-        },
-        {
-          "titulo": "Entrenamiento",
-          "imagen": "assets/images/galeria/entrenamiento/entrenamiento-018.webp",
           "descripcion": "Entrenamiento",
           "destacada": false
         },
@@ -382,7 +298,7 @@
       "titulo": "Equipo",
       "slug": "equipo",
       "categoria": "equipo",
-      "descripcion": "251 fotos",
+      "descripcion": "210 fotos",
       "items": [
         {
           "titulo": "Airen",
@@ -394,13 +310,6 @@
         {
           "titulo": "Airen",
           "imagen": "assets/images/galeria/equipo/equipo-002.webp",
-          "descripcion": "Equipo - Airen",
-          "destacada": false,
-          "subgrupo": "Airen"
-        },
-        {
-          "titulo": "Airen",
-          "imagen": "assets/images/galeria/equipo/equipo-003.webp",
           "descripcion": "Equipo - Airen",
           "destacada": false,
           "subgrupo": "Airen"
@@ -463,13 +372,6 @@
         },
         {
           "titulo": "Airen",
-          "imagen": "assets/images/galeria/equipo/equipo-012.webp",
-          "descripcion": "Equipo - Airen",
-          "destacada": false,
-          "subgrupo": "Airen"
-        },
-        {
-          "titulo": "Airen",
           "imagen": "assets/images/galeria/equipo/equipo-013.webp",
           "descripcion": "Equipo - Airen",
           "destacada": false,
@@ -505,21 +407,7 @@
         },
         {
           "titulo": "Airen",
-          "imagen": "assets/images/galeria/equipo/equipo-018.webp",
-          "descripcion": "Equipo - Airen",
-          "destacada": false,
-          "subgrupo": "Airen"
-        },
-        {
-          "titulo": "Airen",
           "imagen": "assets/images/galeria/equipo/equipo-019.webp",
-          "descripcion": "Equipo - Airen",
-          "destacada": false,
-          "subgrupo": "Airen"
-        },
-        {
-          "titulo": "Airen",
-          "imagen": "assets/images/galeria/equipo/equipo-020.webp",
           "descripcion": "Equipo - Airen",
           "destacada": false,
           "subgrupo": "Airen"
@@ -589,13 +477,6 @@
         },
         {
           "titulo": "Amara",
-          "imagen": "assets/images/galeria/equipo/equipo-030.webp",
-          "descripcion": "Equipo - Amara",
-          "destacada": false,
-          "subgrupo": "Amara"
-        },
-        {
-          "titulo": "Amara",
           "imagen": "assets/images/galeria/equipo/equipo-031.webp",
           "descripcion": "Equipo - Amara",
           "destacada": false,
@@ -652,21 +533,7 @@
         },
         {
           "titulo": "Amara",
-          "imagen": "assets/images/galeria/equipo/equipo-039.webp",
-          "descripcion": "Equipo - Amara",
-          "destacada": false,
-          "subgrupo": "Amara"
-        },
-        {
-          "titulo": "Amara",
           "imagen": "assets/images/galeria/equipo/equipo-040.webp",
-          "descripcion": "Equipo - Amara",
-          "destacada": false,
-          "subgrupo": "Amara"
-        },
-        {
-          "titulo": "Amara",
-          "imagen": "assets/images/galeria/equipo/equipo-041.webp",
           "descripcion": "Equipo - Amara",
           "destacada": false,
           "subgrupo": "Amara"
@@ -687,21 +554,7 @@
         },
         {
           "titulo": "Carol",
-          "imagen": "assets/images/galeria/equipo/equipo-044.webp",
-          "descripcion": "Equipo - Carol",
-          "destacada": false,
-          "subgrupo": "Carol"
-        },
-        {
-          "titulo": "Carol",
           "imagen": "assets/images/galeria/equipo/equipo-045.webp",
-          "descripcion": "Equipo - Carol",
-          "destacada": false,
-          "subgrupo": "Carol"
-        },
-        {
-          "titulo": "Carol",
-          "imagen": "assets/images/galeria/equipo/equipo-046.webp",
           "descripcion": "Equipo - Carol",
           "destacada": false,
           "subgrupo": "Carol"
@@ -743,13 +596,6 @@
         },
         {
           "titulo": "Ekaitz",
-          "imagen": "assets/images/galeria/equipo/equipo-052.webp",
-          "descripcion": "Equipo - Ekaitz",
-          "destacada": false,
-          "subgrupo": "Ekaitz"
-        },
-        {
-          "titulo": "Ekaitz",
           "imagen": "assets/images/galeria/equipo/equipo-053.webp",
           "descripcion": "Equipo - Ekaitz",
           "destacada": false,
@@ -770,39 +616,8 @@
           "subgrupo": "Ekaitz"
         },
         {
-          "titulo": "Ekaitz",
-          "imagen": "assets/images/galeria/equipo/equipo-056.webp",
-          "descripcion": "Equipo - Ekaitz",
-          "destacada": false,
-          "subgrupo": "Ekaitz"
-        },
-        {
           "titulo": "Equipo",
           "imagen": "assets/images/galeria/equipo/equipo-057.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-058.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-059.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-060.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-061.webp",
           "descripcion": "Equipo",
           "destacada": false
         },
@@ -814,49 +629,13 @@
         },
         {
           "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-063.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
           "imagen": "assets/images/galeria/equipo/equipo-064.webp",
           "descripcion": "Equipo",
           "destacada": false
         },
         {
           "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-065.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-066.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-067.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
           "imagen": "assets/images/galeria/equipo/equipo-068.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-069.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-070.webp",
           "descripcion": "Equipo",
           "destacada": false
         },
@@ -924,13 +703,6 @@
         {
           "titulo": "Irati",
           "imagen": "assets/images/galeria/equipo/equipo-080.webp",
-          "descripcion": "Equipo - Irati",
-          "destacada": false,
-          "subgrupo": "Irati"
-        },
-        {
-          "titulo": "Irati",
-          "imagen": "assets/images/galeria/equipo/equipo-081.webp",
           "descripcion": "Equipo - Irati",
           "destacada": false,
           "subgrupo": "Irati"
@@ -1022,13 +794,6 @@
         {
           "titulo": "Irati",
           "imagen": "assets/images/galeria/equipo/equipo-094.webp",
-          "descripcion": "Equipo - Irati",
-          "destacada": false,
-          "subgrupo": "Irati"
-        },
-        {
-          "titulo": "Irati",
-          "imagen": "assets/images/galeria/equipo/equipo-095.webp",
           "descripcion": "Equipo - Irati",
           "destacada": false,
           "subgrupo": "Irati"
@@ -1160,13 +925,6 @@
           "subgrupo": "Johannes"
         },
         {
-          "titulo": "Johannes",
-          "imagen": "assets/images/galeria/equipo/equipo-114.webp",
-          "descripcion": "Equipo - Johannes",
-          "destacada": false,
-          "subgrupo": "Johannes"
-        },
-        {
           "titulo": "Lola",
           "imagen": "assets/images/galeria/equipo/equipo-115.webp",
           "descripcion": "Equipo - Lola",
@@ -1245,21 +1003,7 @@
         },
         {
           "titulo": "Lola",
-          "imagen": "assets/images/galeria/equipo/equipo-126.webp",
-          "descripcion": "Equipo - Lola",
-          "destacada": false,
-          "subgrupo": "Lola"
-        },
-        {
-          "titulo": "Lola",
           "imagen": "assets/images/galeria/equipo/equipo-127.webp",
-          "descripcion": "Equipo - Lola",
-          "destacada": false,
-          "subgrupo": "Lola"
-        },
-        {
-          "titulo": "Lola",
-          "imagen": "assets/images/galeria/equipo/equipo-128.webp",
           "descripcion": "Equipo - Lola",
           "destacada": false,
           "subgrupo": "Lola"
@@ -1433,13 +1177,6 @@
           "subgrupo": "Lola"
         },
         {
-          "titulo": "Lola",
-          "imagen": "assets/images/galeria/equipo/equipo-153.webp",
-          "descripcion": "Equipo - Lola",
-          "destacada": false,
-          "subgrupo": "Lola"
-        },
-        {
           "titulo": "Luan",
           "imagen": "assets/images/galeria/equipo/equipo-154.webp",
           "descripcion": "Equipo - Luan",
@@ -1489,29 +1226,8 @@
           "subgrupo": "Luan"
         },
         {
-          "titulo": "Luan",
-          "imagen": "assets/images/galeria/equipo/equipo-161.webp",
-          "descripcion": "Equipo - Luan",
-          "destacada": false,
-          "subgrupo": "Luan"
-        },
-        {
           "titulo": "Mario",
           "imagen": "assets/images/galeria/equipo/equipo-162.webp",
-          "descripcion": "Equipo - Mario",
-          "destacada": false,
-          "subgrupo": "Mario"
-        },
-        {
-          "titulo": "Mario",
-          "imagen": "assets/images/galeria/equipo/equipo-163.webp",
-          "descripcion": "Equipo - Mario",
-          "destacada": false,
-          "subgrupo": "Mario"
-        },
-        {
-          "titulo": "Mario",
-          "imagen": "assets/images/galeria/equipo/equipo-164.webp",
           "descripcion": "Equipo - Mario",
           "destacada": false,
           "subgrupo": "Mario"
@@ -1643,20 +1359,6 @@
           "subgrupo": "Mario"
         },
         {
-          "titulo": "Mario",
-          "imagen": "assets/images/galeria/equipo/equipo-183.webp",
-          "descripcion": "Equipo - Mario",
-          "destacada": false,
-          "subgrupo": "Mario"
-        },
-        {
-          "titulo": "Matias",
-          "imagen": "assets/images/galeria/equipo/equipo-184.webp",
-          "descripcion": "Equipo - Matias",
-          "destacada": false,
-          "subgrupo": "Matias"
-        },
-        {
           "titulo": "Matias",
           "imagen": "assets/images/galeria/equipo/equipo-185.webp",
           "descripcion": "Equipo - Matias",
@@ -1694,13 +1396,6 @@
         {
           "titulo": "Rafa",
           "imagen": "assets/images/galeria/equipo/equipo-190.webp",
-          "descripcion": "Equipo - Rafa",
-          "destacada": false,
-          "subgrupo": "Rafa"
-        },
-        {
-          "titulo": "Rafa",
-          "imagen": "assets/images/galeria/equipo/equipo-191.webp",
           "descripcion": "Equipo - Rafa",
           "destacada": false,
           "subgrupo": "Rafa"
@@ -1827,13 +1522,6 @@
         {
           "titulo": "Rafa",
           "imagen": "assets/images/galeria/equipo/equipo-209.webp",
-          "descripcion": "Equipo - Rafa",
-          "destacada": false,
-          "subgrupo": "Rafa"
-        },
-        {
-          "titulo": "Rafa",
-          "imagen": "assets/images/galeria/equipo/equipo-210.webp",
           "descripcion": "Equipo - Rafa",
           "destacada": false,
           "subgrupo": "Rafa"
@@ -1973,21 +1661,7 @@
         },
         {
           "titulo": "Rui",
-          "imagen": "assets/images/galeria/equipo/equipo-230.webp",
-          "descripcion": "Equipo - Rui",
-          "destacada": false,
-          "subgrupo": "Rui"
-        },
-        {
-          "titulo": "Rui",
           "imagen": "assets/images/galeria/equipo/equipo-231.webp",
-          "descripcion": "Equipo - Rui",
-          "destacada": false,
-          "subgrupo": "Rui"
-        },
-        {
-          "titulo": "Rui",
-          "imagen": "assets/images/galeria/equipo/equipo-232.webp",
           "descripcion": "Equipo - Rui",
           "destacada": false,
           "subgrupo": "Rui"
@@ -2000,19 +1674,7 @@
         },
         {
           "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-234.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
           "imagen": "assets/images/galeria/equipo/equipo-235.webp",
-          "descripcion": "Equipo",
-          "destacada": false
-        },
-        {
-          "titulo": "Equipo",
-          "imagen": "assets/images/galeria/equipo/equipo-236.webp",
           "descripcion": "Equipo",
           "destacada": false
         },
@@ -2021,13 +1683,6 @@
           "imagen": "assets/images/galeria/equipo/equipo-237.webp",
           "descripcion": "Equipo",
           "destacada": false
-        },
-        {
-          "titulo": "Sifu",
-          "imagen": "assets/images/galeria/equipo/equipo-238.webp",
-          "descripcion": "Equipo - Sifu",
-          "destacada": false,
-          "subgrupo": "Sifu"
         },
         {
           "titulo": "Sifu",
@@ -2101,21 +1756,7 @@
         },
         {
           "titulo": "Sifu",
-          "imagen": "assets/images/galeria/equipo/equipo-249.webp",
-          "descripcion": "Equipo - Sifu",
-          "destacada": false,
-          "subgrupo": "Sifu"
-        },
-        {
-          "titulo": "Sifu",
           "imagen": "assets/images/galeria/equipo/equipo-250.webp",
-          "descripcion": "Equipo - Sifu",
-          "destacada": false,
-          "subgrupo": "Sifu"
-        },
-        {
-          "titulo": "Sifu",
-          "imagen": "assets/images/galeria/equipo/equipo-251.webp",
           "descripcion": "Equipo - Sifu",
           "destacada": false,
           "subgrupo": "Sifu"
@@ -2218,7 +1859,7 @@
       "titulo": "II Dia Wushu Navarra",
       "slug": "ii-dia-wushu-navarra",
       "categoria": "eventos",
-      "descripcion": "72 fotos",
+      "descripcion": "71 fotos",
       "items": [
         {
           "titulo": "II Dia Wushu Navarra",
@@ -2493,12 +2134,6 @@
         {
           "titulo": "II Dia Wushu Navarra",
           "imagen": "assets/images/galeria/ii-dia-wushu-navarra/ii-dia-wushu-navarra-046.webp",
-          "descripcion": "II Dia Wushu Navarra",
-          "destacada": false
-        },
-        {
-          "titulo": "II Dia Wushu Navarra",
-          "imagen": "assets/images/galeria/ii-dia-wushu-navarra/ii-dia-wushu-navarra-047.webp",
           "descripcion": "II Dia Wushu Navarra",
           "destacada": false
         },
