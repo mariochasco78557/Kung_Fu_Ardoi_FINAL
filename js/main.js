@@ -87,7 +87,9 @@ const revealObserver = new IntersectionObserver((entries) => {
     }
   });
 }, {
-  threshold: 0.1,
+  // threshold 0: también aparecen los bloques más altos que la pantalla (p. ej. la galería
+  // con cientos de fotos, que nunca llega a tener un 10 % visible y se quedaba en negro).
+  threshold: 0,
   rootMargin: '0px 0px -60px 0px'
 });
 
