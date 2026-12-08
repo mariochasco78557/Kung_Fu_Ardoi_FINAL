@@ -542,3 +542,10 @@ section[id], footer[id] { scroll-margin-top: 96px; }
 .estilos-list strong { color: var(--white); font-weight: 600; font-size: 0.95rem; }
 .estilos-list span { color: var(--silver); font-size: 0.8rem; line-height: 1.4; }
 .estilos-list .estilos-main { grid-column: 1 / -1; background: rgba(201,168,76,0.1); }
+
+/* Móvil: las tres pestañas de conceptos se ven enteras (sin carrusel que corte el texto) */
+@media (max-width: 640px) {
+  .tabs-list { flex-wrap: wrap; overflow: visible; padding: 0 20px 4px; gap: 8px; }
+  .tabs-list.has-more, .tabs-list.has-more.has-less { -webkit-mask-image: none; mask-image: none; }
+  .tab { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
+}
