@@ -500,7 +500,7 @@
             : next.off <= 6 ? DAYS[next.d] : DAYS[next.d] + ' ' + next.num;
           badge(card, 'Próxima clase · ' + when + ', ' + c.label, true, false);
         } else if (today && todayHoliday) {
-          badge(card, 'Hoy · festivo, no hay clase', false, true);
+          badge(card, 'Hoy · festivo, sin clase ordinaria', false, true);
         } else if (today && now.min >= c.start && now.min < c.end) {
           badge(card, 'Hoy · en curso', true, false);
         } else if (today && now.min >= c.end) {
