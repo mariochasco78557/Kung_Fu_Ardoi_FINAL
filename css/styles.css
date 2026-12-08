@@ -792,6 +792,7 @@ p {
 }
 
 .porque-content {}
+.porque-content > p + p { margin-top: 14px; }
 
 .porque-pillars {
   display: grid;
@@ -1267,6 +1268,10 @@ p {
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--silver);
+}
+/* Móvil: menos espaciado para que «Medallas de bronce» no quede en tres líneas */
+@media (max-width: 480px) {
+  .medal-label { letter-spacing: 0.12em; }
 }
 
 .camp-description {
