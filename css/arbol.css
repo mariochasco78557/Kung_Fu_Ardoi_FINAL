@@ -375,3 +375,7 @@
 /* Sol en móvil: asoma al llegar a la placa */
 .arbol-spine.arbol-anim .ab-sol { opacity: 0; transform: scale(0.82); transition: opacity 1.4s ease, transform 1.8s var(--ease-out, ease); }
 .arbol-spine.arbol-anim .ab-sol.is-in { opacity: 1; transform: none; }
+
+/* El botón del PDF no debe cortarse en móvil */
+.arbol-pdf { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 480px) { .arbol-pdf { letter-spacing: .08em; } }

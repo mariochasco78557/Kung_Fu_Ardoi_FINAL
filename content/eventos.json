@@ -2,7 +2,7 @@
   "items": [
     {
       "titulo": "Jornada de Puertas Abiertas",
-      "fecha": "15/06/2025",
+      "fecha": "Pregúntanos la próxima",
       "tipo": "puertas-abiertas",
       "descripcion": "Ven a conocer el club, prueba una clase gratuita y descubre el Wushu. Abierto a todos sin importar la edad.",
       "activo": true
@@ -15,8 +15,8 @@
       "activo": true
     },
     {
-      "titulo": "VIII Torneo Wushu Ardoi",
-      "fecha": "2025",
+      "titulo": "Torneo Wushu Ardoi",
+      "fecha": "Cada año",
       "tipo": "torneo",
       "descripcion": "La cita anual del Wushu navarro. Múltiples modalidades, categorías y clubes participantes.",
       "activo": true
