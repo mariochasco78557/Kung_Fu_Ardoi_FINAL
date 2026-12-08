@@ -427,13 +427,51 @@
     }).filter(Boolean);
     if (!classes.length) return;
 
+    /* Festivos en Zizur Mayor (Navarra). No se muestran en la web: solo evitan anunciar clase esos días.
+       2026: Resolución 390/2025, BON 2-7-2025 (incluye los nacionales) + local de Zizur Mayor.
+       2027: Resolución 232/2026, BON 28-5-2026. Falta el festivo local de Zizur Mayor 2027 (aún sin publicar;
+       las fiestas pasan a ser el último miércoles de agosto): añadirlo cuando se conozca. */
+    const HOLIDAYS = {
+      2026: ['2026-01-01', '2026-01-06', '2026-03-19', '2026-04-02', '2026-04-03', '2026-04-06', '2026-05-01',
+        '2026-08-15', '2026-10-12', '2026-11-02', '2026-12-03', '2026-12-08', '2026-12-25',
+        '2026-08-26' /* fiestas de Zizur Mayor (26-30 ago), primer día; confirmar */],
+      2027: ['2027-01-01', '2027-01-06', '2027-03-19', '2027-03-25', '2027-03-26', '2027-03-29', '2027-05-01',
+        '2027-10-12', '2027-11-01', '2027-12-03', '2027-12-06', '2027-12-08', '2027-12-25']
+    };
+    const pad = (n) => String(n).padStart(2, '0');
+    const iso = (dt) => dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+    // Año sin lista explícita: fechas fijas + Jueves Santo, Viernes Santo y Lunes de Pascua (algoritmo gregoriano anónimo).
+    function fallbackHolidays(y) {
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+      const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+      const easter = Date.UTC(y, month - 1, day);
+      const fixed = ['01-01', '01-06', '05-01', '08-15', '10-12', '11-01', '12-03', '12-06', '12-08', '12-25'].map(x => y + '-' + x);
+      return fixed.concat([-3, -2, 1].map(o => iso(new Date(easter + o * 864e5))));
+    }
+    const holidayCache = {};
+    function isHoliday(isoDate) {
+      const y = Number(isoDate.slice(0, 4));
+      const set = holidayCache[y] || (holidayCache[y] = new Set(HOLIDAYS[y] || fallbackHolidays(y)));
+      return set.has(isoDate);
+    }
+
     function madridNow() {
+      // Para pruebas: ?hoy=YYYY-MM-DDTHH:MM se usa como hora de Madrid.
+      const t = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(new URLSearchParams(location.search).get('hoy') || '');
+      if (t) {
+        const [y, m, d, hh, mm] = t.slice(1).map(Number);
+        return { day: new Date(Date.UTC(y, m - 1, d)).getUTCDay(), min: hh * 60 + mm, y, m, d };
+      }
       const parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        timeZone: 'Europe/Madrid', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
       }).formatToParts(new Date());
       const get = (t) => (parts.find(p => p.type === t) || {}).value;
       const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-      return { day: wd, min: Number(get('hour')) * 60 + Number(get('minute')) };
+      return { day: wd, min: Number(get('hour')) * 60 + Number(get('minute')), y: Number(get('year')), m: Number(get('month')), d: Number(get('day')) };
     }
 
     function badge(card, text, live, past) {
@@ -452,23 +490,29 @@
     function update() {
       const now = madridNow();
       if (now.day < 0) return;
-      // Próxima clase que aún no ha empezado (hoy o en los siete días siguientes).
+      // Próxima clase que aún no ha empezado (hoy o en los 21 días siguientes), saltando festivos.
       let next = null;
-      for (let off = 0; off <= 7 && !next; off++) {
-        const d = (now.day + off) % 7;
+      const todayHoliday = isHoliday(iso(new Date(Date.UTC(now.y, now.m - 1, now.d))));
+      for (let off = 0; off <= 21 && !next; off++) {
+        const dt = new Date(Date.UTC(now.y, now.m - 1, now.d + off));
+        if (isHoliday(iso(dt))) continue;
+        const d = dt.getUTCDay();
         const cands = classes.filter(c => c.days.includes(d) && (off > 0 || c.start > now.min))
           .sort((a, b) => a.start - b.start);
-        if (cands.length) next = { c: cands[0], off, d };
+        if (cands.length) next = { c: cands[0], off, d, num: dt.getUTCDate() };
       }
       classes.forEach(c => {
         const card = c.card;
         const today = c.days.includes(now.day);
         const isNext = next && next.c === c;
-        card.classList.toggle('mv-is-today', today);
+        card.classList.toggle('mv-is-today', today && !todayHoliday);
         card.classList.toggle('mv-is-next', !!isNext);
         if (isNext) {
-          const when = next.off === 0 ? 'hoy' : next.off === 1 ? 'mañana' : DAYS[next.d];
+          const when = next.off === 0 ? 'hoy' : next.off === 1 ? 'mañana'
+            : next.off <= 6 ? DAYS[next.d] : DAYS[next.d] + ' ' + next.num;
           badge(card, 'Próxima clase · ' + when + ', ' + c.label, true, false);
+        } else if (today && todayHoliday) {
+          badge(card, 'Hoy · festivo, no hay clase', false, true);
         } else if (today && now.min >= c.start && now.min < c.end) {
           badge(card, 'Hoy · en curso', true, false);
         } else if (today && now.min >= c.end) {
