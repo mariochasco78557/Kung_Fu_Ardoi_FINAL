@@ -3,9 +3,8 @@
    1. Glosario: trazos de los caracteres (Hanzi Writer, carga diferida)
    2. Cintas: el cinturón cambia de color con el scroll y se anuda
    3. Cinco elementos: la rueda gira, el ciclo fluye, el control late
-   4. Títulos: barrido de pincel y sello rojo, una sola vez
+   4. Títulos: barrido de pincel, una sola vez
    5. Horarios: hoy y próxima clase (hora de Madrid)
-   6. Hero: humo de incienso muy suave, tras la carga
    Sin JS no cambia nada; con prefers-reduced-motion, estados al instante.
    ================================================================ */
 (function () {
@@ -362,7 +361,7 @@
     return sel;
   });
 
-  /* ════════════ 4. TÍTULOS: PINCEL + SELLO ════════════ */
+  /* ════════════ 4. TÍTULOS: PINCEL ════════════ */
   safe('titulos', () => {
     if (!hasIO) return;
     const heads = Array.from(document.querySelectorAll('main section h2[id$="-heading"], section h2[id$="-heading"]'))
@@ -375,19 +374,9 @@
       inner.className = 'mv-wipe';
       while (h.firstChild) inner.appendChild(h.firstChild);
       h.appendChild(inner);
-      let label = h.previousElementSibling;
-      if (!label || !label.classList.contains('section-label')) label = null;
-      if (label && !label.querySelector('.mv-seal')) {
-        const seal = document.createElement('span');
-        seal.className = 'mv-seal';
-        seal.setAttribute('aria-hidden', 'true');
-        seal.lang = 'zh-Hant';
-        seal.textContent = '洪';
-        label.insertBefore(seal, label.firstChild);
-      }
-      return { h, inner, label };
+      return { h, inner };
     });
-    root.classList.add('mv-wipe-ready', 'mv-seal-ready');
+    root.classList.add('mv-wipe-ready');
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -397,7 +386,6 @@
         if (!pair) return;
         const inner = pair.inner;
         inner.classList.add('mv-inked');
-        if (pair.label) pair.label.classList.add('mv-stamped');
         const finish = () => inner.classList.add('mv-done');
         if (reduce()) finish();
         else setTimeout(finish, 1700);
@@ -528,29 +516,5 @@
     update();
     setInterval(() => { if (!document.hidden) update(); }, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
-  });
-
-  /* ════════════ 6. HERO: HUMO ════════════ */
-  safe('humo', () => {
-    const hero = document.getElementById('hero');
-    const bg = hero && hero.querySelector('.hero-bg');
-    if (!bg) return;
-    function start() {
-      if (reduce() || bg.querySelector('.mv-smoke')) return;
-      const smoke = document.createElement('div');
-      smoke.className = 'mv-smoke';
-      smoke.setAttribute('aria-hidden', 'true');
-      smoke.innerHTML = '<i></i><i></i><i></i>';
-      bg.appendChild(smoke);
-      requestAnimationFrame(() => requestAnimationFrame(() => smoke.classList.add('is-on')));
-      if (hasIO) {
-        new IntersectionObserver((entries) => {
-          smoke.classList.toggle('is-paused', !entries[0].isIntersecting);
-        }).observe(hero);
-      }
-    }
-    const go = () => idle(start);
-    if (document.readyState === 'complete') go();
-    else window.addEventListener('load', go, { once: true });
   });
 })();

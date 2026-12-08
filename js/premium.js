@@ -164,7 +164,6 @@
   mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
     const st = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.hero-content', { yPercent: 10, opacity: 0.25, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero-art', { yPercent: -8, ease: 'none', scrollTrigger: { ...st } });
   });
 
   /* 5c. Linaje: ahora vive en js/linaje.js (pergamino, hilo de hierro y nombres trazados). */

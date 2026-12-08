@@ -66,12 +66,8 @@
         imagesrcset="assets/images/portada-saludo-movil-900.webp 900w, assets/images/portada-saludo-movil-1200.webp 1200w" imagesizes="100vw" />
   <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 600px)"
         imagesrcset="assets/images/portada-saludo-1200.webp 1200w, assets/images/portada-saludo-1600.webp 1600w, assets/images/portada-saludo-2400.webp 2400w" imagesizes="(max-width: 899px) 120vw, 100vw" />
-  <!-- Portada: Hanzi Writer y los trazos de 洪家拳 se piden ya para escribir justo al terminar el loader (~13 KB) -->
+  <!-- GSAP y Lenis vienen de jsDelivr (Hanzi Writer, solo en linaje y glosario, se carga allí en diferido) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/%E6%B4%AA.json" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/%E5%AE%B6.json" crossorigin="anonymous" />
-  <link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/%E6%8B%B3.json" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/styles.css?v=premium-2026-12" />
   <link rel="stylesheet" href="css/premium.css?v=premium-2026-12" />
   <link rel="stylesheet" href="css/linaje.css">
@@ -100,12 +96,11 @@
      LOADER
 ══════════════════════════════════════ -->
 <div id="page-loader" role="presentation" title="Toca para entrar">
-  <div class="loader-mark" aria-hidden="true">洪家拳</div>
-  <div class="loader-subtitle">C.D. Kung Fu Ardoi</div>
+  <div class="loader-mark" aria-hidden="true">Kung Fu Ardoi</div>
+  <div class="loader-subtitle">Club Deportivo</div>
   <div class="loader-content" aria-hidden="true">
     <div class="loader-bar-wrap" aria-hidden="true">
       <div class="loader-bar"></div>
-      <div class="loader-glow"></div>
     </div>
   </div>
 </div>
@@ -183,7 +178,7 @@
 ══════════════════════════════════════ -->
 <section id="inicio" aria-label="Sección de inicio">
   <div id="hero">
-    <!-- Fondo: foto del saludo de inicio de clase (revelada en tonos tinta), papel de arroz y humo de incienso (js/movimiento.js) -->
+    <!-- Fondo: foto del saludo de inicio de clase (revelada en tonos tinta) y papel de arroz -->
     <div class="hero-bg">
       <picture class="hero-photo">
         <source media="(max-width: 599px)" type="image/webp"
@@ -199,22 +194,11 @@
       <div class="hero-overlay"></div>
     </div>
 
-    <!-- Caligrafía: 洪家拳 trazo a trazo (js/portada.js). Sin JS o con movimiento reducido: estático. -->
-    <div class="hero-art" aria-hidden="true">
-      <svg class="lj-sprite" width="0" height="0" focusable="false"><linearGradient id="hz-gold" gradientUnits="userSpaceOnUse" x1="0" y1="900" x2="160" y2="-124"><stop offset="0" stop-color="#f2da92"/><stop offset=".55" stop-color="#d4b25a"/><stop offset="1" stop-color="#a7822e"/></linearGradient></svg>
-      <div class="hero-callig">
-        <span class="hz-cell"><span class="hz-glyph" lang="zh-Hant">洪</span></span>
-        <span class="hz-cell"><span class="hz-glyph" lang="zh-Hant">家</span></span>
-        <span class="hz-cell"><span class="hz-glyph" lang="zh-Hant">拳</span></span>
-        <span class="lj-seal hero-seal"><span lang="zh-Hant">武</span></span>
-      </div>
-    </div>
-
     <!-- Contenido -->
     <div class="hero-content">
       <div class="hero-eyebrow">
         <div class="hero-eyebrow-line"></div>
-        <span class="hero-eyebrow-text"><span lang="zh-Hant" class="cjk">洪家拳</span> · Zizur Mayor · Navarra</span>
+        <span class="hero-eyebrow-text"><span>Instituto Navarro de Wushu</span><span class="hero-eyebrow-sep"> · </span><span>Zizur Mayor · Navarra</span></span>
       </div>
 
       <div class="hero-title">
@@ -307,7 +291,6 @@
                 decoding="async"
               />
             </picture>
-            <div class="porque-symbol" aria-hidden="true"><span>洪</span><span>家</span><span>拳</span></div>
           </div>
         </div>
         <div class="porque-frame-border" aria-hidden="true"></div>
@@ -504,16 +487,19 @@
         </p>
         <p>
           En la rama del norte es alumno del maestro Chan Kowk Wai (<span lang="zh-Hant" class="cjk">陳國偉</span>),
-          heredero del maestro Yim Sheung Mo, que a su vez fue discípulo de Ku Yu Cheung, célebre por su
-          palma de hierro. Con él aprendió el estilo Bak Siu Lam (<span lang="zh-Hant" class="cjk">北少林</span>)
-          completo, además de Choy Li Fut (de las escuelas Hung Sing y Buk Sing, <span lang="zh-Hant" class="cjk">北勝</span>),
-          Tai Chi estilo Yang, Xing Yi y Pa Kua. Un libro sobre la historia del kung fu en España lo cita en dos
-          pasajes, con los maestros Rafael Julián y Fidel Font, entre los primeros núcleos que desarrollaron en
-          España las enseñanzas del maestro Chan Kowk Wai, tanto en el Siu Lam del norte como en el Choy Li Fut.
+          con quien aprendió completo el estilo Bak Siu Lam (<span lang="zh-Hant" class="cjk">北少林</span>; conocido
+          popularmente como «Shaolin del Norte»), además de Choy Li Fut de las escuelas Buk Sing
+          (<span lang="zh-Hant" class="cjk">北勝</span>) y Hung Sing, Tai Chi estilo Yang, Xing Yi y Pa Kua Chang.
         </p>
         <p>
-          En Tai Chi Chen trabajó a fondo con el maestro Wang Bo, una de las grandes referencias de la escuela
-          Chen, que lo aceptó como discípulo en una ceremonia de Baai Si (<span lang="zh-Hant" class="cjk">拜師</span>).
+          En España formó parte del grupo de alumnos del maestro Chan Kowk Wai junto a Carlos Moreira, hoy
+          director del Instituto de Wushu. Un libro sobre la historia del kung fu en España cita al Sifu, con
+          los maestros Rafael Julián y Fidel Font, entre los primeros núcleos que desarrollaron esas
+          enseñanzas, tanto en el Bak Siu Lam como en el Choy Li Fut.
+        </p>
+        <p>
+          En Tai Chi Chen trabajó a fondo con el maestro Wang Bo, una figura clave para toda su generación,
+          que lo aceptó como discípulo en una ceremonia de Baai Si (<span lang="zh-Hant" class="cjk">拜師</span>).
           Enseña sobre todo el estilo Yang. También entrenó Cha Chuan y Pak Mei con otros maestros.
         </p>
         <p>
@@ -549,7 +535,7 @@
           <p>La escuela trabaja varios estilos. El Hung Gar es hoy el más practicado, pero no el único.</p>
           <ul class="estilos-list">
             <li class="estilos-main"><strong>Hung Gar</strong><span>Estilo más practicado</span></li>
-            <li><strong>Bak Siu Lam</strong><span>Siu Lam del norte</span></li>
+            <li><strong>Bak Siu Lam</strong><span>Estilo del norte, conocido popularmente como «Shaolin del Norte»</span></li>
             <li><strong>Choy Li Fut</strong><span>Estilo del sur, de Chan Heung</span></li>
             <li><strong>Wing Chun</strong><span>Estilo del sur</span></li>
             <li><strong>Chang Chuan</strong><span>Puño largo del norte</span></li>
@@ -557,7 +543,7 @@
             <li><strong>Pak Mei</strong><span>Estilo del sur</span></li>
             <li><strong>Tai Chi</strong><span>Estilo Yang; Chen con el maestro Wang Bo</span></li>
             <li><strong>Xing Yi</strong><span>Estilo interno</span></li>
-            <li><strong>Pa Kua</strong><span>Estilo interno</span></li>
+            <li><strong>Pa Kua Chang</strong><span>Estilo interno</span></li>
           </ul>
         </div>
       </div>
@@ -586,7 +572,6 @@
     <div class="disciplinas-grid">
       <!-- Kung Fu / Wushu -->
       <div class="disciplina-card featured reveal delay-1">
-        <div class="disciplina-bg-text" aria-hidden="true">武</div>
         <h3>Kung Fu / Wushu</h3>
         <span class="disciplina-sub">Arte marcial deportivo</span>
         <p>
@@ -603,7 +588,6 @@
 
       <!-- Taolu -->
       <div class="disciplina-card reveal delay-2">
-        <div class="disciplina-bg-text" aria-hidden="true">拳</div>
         <h3>Taolu</h3>
         <span class="disciplina-sub">Formas y coreografías</span>
         <p>
@@ -620,7 +604,6 @@
 
       <!-- Sanda -->
       <div class="disciplina-card reveal delay-1">
-        <div class="disciplina-bg-text" aria-hidden="true">搏</div>
         <h3>Sanda</h3>
         <span class="disciplina-sub">Combate deportivo reglamentado</span>
         <p>
@@ -637,7 +620,6 @@
 
       <!-- Preparación Física -->
       <div class="disciplina-card reveal delay-2">
-        <div class="disciplina-bg-text" aria-hidden="true">力</div>
         <h3>Preparación Física</h3>
         <span class="disciplina-sub">Rendimiento y salud</span>
         <p>
@@ -686,7 +668,7 @@
         </h2>
         <p class="linaje-lead reveal delay-2">
           El Hung Gar Kuen (<span lang="zh-Hant" class="cjk">洪家拳</span>, «puño de la familia Hung») es un estilo
-          del sur de China, de la provincia de Kwangtung (<span lang="zh-Hant" class="cjk">廣東</span>). La tradición lo vincula al templo Siu Lam del Sur y a Hung Hei Kwun
+          del sur de China, de la provincia de Kwangtung (<span lang="zh-Hant" class="cjk">廣東</span>). La tradición lo vincula a un templo de Siu Lam en el sur de China y a Hung Hei Kwun
           (<span lang="zh-Hant" class="cjk">洪熙官</span>); los historiadores tratan ese origen como leyenda.
         </p>
         <p class="reveal delay-2">
@@ -2063,7 +2045,6 @@
 <script src="js/cms-loader.js?v=premium-2026-12"></script>
 <!-- Capa premium: Lenis + GSAP (se degrada sin CDN) -->
 <script defer src="js/premium.js?v=premium-2026-12"></script>
-<script src="js/portada.js" defer></script>
 <script src="js/linaje.js" defer></script>
 <script>
   // Año actual en footer

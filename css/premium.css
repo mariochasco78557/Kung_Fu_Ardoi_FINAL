@@ -112,7 +112,6 @@ p { text-wrap: pretty; }
   animation: none;
   will-change: transform;
 }
-.hero-eyebrow-text .cjk { letter-spacing: 0.12em; font-weight: 700; }
 .has-gsap .hero-eyebrow,
 .has-gsap .hero-title,
 .has-gsap .hero-tagline,
@@ -428,7 +427,7 @@ p { text-wrap: pretty; }
    MOVIMIENTO REDUCIDO: menos y más suave, solo opacidad
    ================================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .hero-kanji, .loader-mark, .loader-content, .loader-bar, .loader-glow, .hero-pattern { animation: none !important; }
+  .hero-kanji, .loader-mark, .loader-content, .loader-bar, .hero-pattern { animation: none !important; }
   .reveal, .reveal-left, .reveal-right { transform: none !important; }
   .js .cintas-path .cinta { transform: none; }
   .forma-glyph-fill { transition: opacity 0.6s ease; }
