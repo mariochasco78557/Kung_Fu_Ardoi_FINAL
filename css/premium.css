@@ -523,3 +523,22 @@ section[id], footer[id] { scroll-margin-top: 96px; }
 /* Pausa de animaciones infinitas fuera de pantalla (clase la pone premium.js) */
 .marquee-band.is-offscreen .marquee-track,
 #horarios.is-offscreen .mv-badge-dot::after { animation-play-state: paused; }
+
+/* ── Sifu: subtítulos y estilos de la escuela (2026-12) ── */
+.shifu-sub {
+  font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold); margin: 32px 0 14px;
+}
+.shifu-estilos { margin-top: 36px; }
+.shifu-estilos .shifu-sub { margin-top: 0; }
+.estilos-list {
+  list-style: none; margin: 18px 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.estilos-list li {
+  display: flex; flex-direction: column; gap: 2px; padding: 14px 16px;
+  background: rgba(201,168,76,0.05); border-left: 2px solid var(--gold);
+}
+.estilos-list strong { color: var(--white); font-weight: 600; font-size: 0.95rem; }
+.estilos-list span { color: var(--silver); font-size: 0.8rem; line-height: 1.4; }
+.estilos-list .estilos-main { grid-column: 1 / -1; background: rgba(201,168,76,0.1); }
