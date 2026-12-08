@@ -1,8 +1,8 @@
 /* ================================================================
-   PORTADA · CALIGRAFÍA VIVA + SILUETA DE TINTA (2026-12)
-   Fondo negro con papel de arroz, 洪家拳 trazo a trazo en oro
-   (Hanzi Writer, js/portada.js), sello rojo y una silueta de tinta
-   sin rasgos. Mobile first. Sin JS o con movimiento reducido: todo
+   PORTADA · FOTO DEL SALUDO + CALIGRAFÍA VIVA (2026-12)
+   Foto del saludo de inicio de clase revelada en clave baja (tinta,
+   bermellón, oro), papel de arroz encima, 洪家拳 trazo a trazo en oro
+   (Hanzi Writer, js/portada.js) y sello rojo. Mobile first. Sin JS o con movimiento reducido: todo
    estático y visible. Espacio reservado por CSS: sin saltos de layout.
    ================================================================ */
 
@@ -27,32 +27,52 @@
     radial-gradient(ellipse 50% 20% at 50% 8%, rgba(236, 222, 192, 0.02), transparent 70%);
   background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%;
 }
+/* Sobre la foto, el grano del papel más suave */
+#hero .hero-photo ~ .hero-pattern { opacity: 0.55; }
 
-/* Luz cálida tras la caligrafía y viñeta suave */
+/* ── Foto del saludo ──
+   Móvil (<600px): recorte vertical 3:5 arriba, la fila de alumnos entre la
+   barra y el título, fundido a tinta hacia el texto.
+   Tableta (600-899px): recorte panorámico, mismo esquema.
+   Escritorio: recorte 3:2 a sangre, que cubre por anchura en pantallas
+   16:10 y 16:9; el hueco entre los dos últimos alumnos de la derecha
+   queda así bajo la columna de caligrafía y el Sifu entre título y columna. */
+.hero-photo {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 5;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform-origin: 70% 30%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo img { animation: heroDrift 38s ease-in-out infinite alternate; }
+}
+@keyframes heroDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+/* Tinta sobre la foto: barra legible arriba, lavado tras la caligrafía y fundido al texto */
 #hero .hero-overlay {
   background:
-    radial-gradient(ellipse 46% 40% at 82% 26%, rgba(201, 168, 76, 0.10), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 10% 92%, rgba(155, 27, 27, 0.10), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    linear-gradient(180deg, rgba(8, 8, 8, 0.86) 0px, rgba(8, 8, 8, 0.4) 100px, transparent 170px),
+    linear-gradient(270deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.8) 21%, rgba(8, 8, 8, 0.35) 33%, transparent 45%),
+    linear-gradient(180deg, transparent 34%, rgba(8, 8, 8, 0.55) 52%, rgba(8, 8, 8, 0.92) 70%, #080808 86%),
+    radial-gradient(ellipse 80% 40% at 30% 66%, rgba(155, 27, 27, 0.10), transparent 70%);
 }
-
-/* ── Silueta de tinta: sombra dorada muy tenue tras la caligrafía ── */
-.hero-ink {
-  position: absolute;
-  z-index: 1;
-  left: -7vw;
-  top: 74px;
-  width: auto;
-  height: min(58svh, 470px);
-  fill: #c9a84c;
-  opacity: 0.15;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.35) 100%);
-}
-.hero-ink-ground { opacity: 0.55; }
-.js .hero-ink { opacity: 0; transition: opacity 2.2s ease 0.1s; }
-.js .hero-ink.is-in { opacity: 0.15; }
 
 /* ── Caligrafía ── */
 .hero-art {
@@ -138,7 +158,16 @@
   .hero-art { margin-top: 78px; }
 }
 
-/* ── Escritorio: columna vertical a la derecha, silueta entre título y caligrafía ── */
+/* ── Tableta vertical: recorte panorámico hasta un poco por debajo de la caligrafía ── */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero-photo {
+    aspect-ratio: auto;
+    height: calc(84px + var(--hz) * 3 + 170px);
+  }
+  .hero-photo img { object-position: 62% 50%; }
+}
+
+/* ── Escritorio: foto a sangre, columna vertical a la derecha ── */
 @media (min-width: 900px) {
   #hero {
     --hz: clamp(104px, 16.5vh, 168px);
@@ -155,20 +184,20 @@
     right: clamp(56px, 10vw, 190px);
     transform: translateY(-46%);
   }
-  .hero-ink {
-    left: auto;
-    top: auto;
-    right: calc(clamp(56px, 10vw, 190px) + var(--hz) * 0.72);
-    bottom: 5vh;
-    height: min(80vh, 760px);
-    opacity: 0.13;
+  .hero-photo {
+    inset: 0;
+    aspect-ratio: auto;
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
-  .js .hero-ink.is-in { opacity: 0.13; }
+  .hero-photo img { object-position: 50% 42%; transform-origin: 84% 50%; }
   #hero .hero-overlay {
     background:
-      radial-gradient(ellipse 34% 52% at 86% 48%, rgba(201, 168, 76, 0.09), transparent 70%),
-      radial-gradient(ellipse 40% 50% at 6% 96%, rgba(155, 27, 27, 0.12), transparent 70%),
-      radial-gradient(ellipse 110% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+      linear-gradient(180deg, rgba(8, 8, 8, 0.80) 0px, rgba(8, 8, 8, 0.2) 110px, transparent 190px),
+      linear-gradient(90deg, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.86) 30%, rgba(8, 8, 8, 0.45) 44%, rgba(8, 8, 8, 0.08) 56%, rgba(8, 8, 8, 0.08) 70%, rgba(8, 8, 8, 0.5) 100%),
+      linear-gradient(180deg, transparent 58%, rgba(8, 8, 8, 0.55) 82%, rgba(8, 8, 8, 0.9) 100%),
+      radial-gradient(ellipse 14% 42% at 85% 50%, rgba(8, 8, 8, 0.55), transparent 80%);
   }
   .hero-stats {
     flex-direction: row;
@@ -178,6 +207,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero-ink { transition: none; opacity: 0.15; }
   .hero-callig .hz-glyph, .hero-callig .hero-seal { opacity: 1 !important; transition: none; animation: none !important; }
 }

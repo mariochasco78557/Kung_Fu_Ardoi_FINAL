@@ -11,7 +11,6 @@
 
   const box = document.querySelector('#hero .hero-callig');
   if (!box) return;
-  const ink = document.querySelector('#hero .hero-ink');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const loaded = new Promise((resolve) => {
@@ -20,7 +19,6 @@
     // Si el loader no avisa nunca (error de otro script), no esperar eternamente.
     setTimeout(resolve, 7000);
   });
-  loaded.then(() => { if (ink) ink.classList.add('is-in'); });
   if (reduce) return; // estado estático: lo resuelve el CSS
 
   const HW_SRC = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js';
