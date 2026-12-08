@@ -549,3 +549,14 @@ section[id], footer[id] { scroll-margin-top: 96px; }
   .tabs-list.has-more, .tabs-list.has-more.has-less { -webkit-mask-image: none; mask-image: none; }
   .tab { flex: 1 1 auto; justify-content: center; white-space: nowrap; }
 }
+
+/* Nota de festivos bajo los horarios */
+.horarios-festivos {
+  text-align: center;
+  margin: 28px auto 0;
+  max-width: 560px;
+  padding: 0 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted, #9a9a9a);
+  font-style: italic;
+}
